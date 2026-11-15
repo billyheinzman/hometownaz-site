@@ -81,42 +81,6 @@ for usage.
 
 ---
 
-## Listing pages + QR codes (`/homes/`)
-
-Every one of OUR listings gets its own shareable page with a QR code:
-`hometownaz.com/homes/<house number>-<street>` (for example `/homes/17125-firestone`).
-
-| File | Purpose |
-|---|---|
-| `build-homes.js` | Reads `data-listings.js` + `listings-data-patch.js` and writes `homes/*.html` |
-| `homes/qr-sheet.html` | Printable sheet of every for-sale QR code (`hometownaz.com/homes/qr-sheet`) |
-| `vercel.json` | Rewrite so `/homes/<slug>` serves `homes/<slug>.html` |
-
-**After every data refresh, run:**
-
-```bash
-node build-homes.js
-```
-
-(Same habit as `build-nav.py`. Needs Node only, no npm installs.)
-
-- A listing outside the Sun City West export (The Grand, Phoenix, etc.) is added by hand to
-  `OFF_FEED` in `listings-data-patch.js`. Firestone and Morrow live there now.
-- Slugs never change, so printed QR codes keep working. Sold homes keep their page,
-  marked SOLD with a link to current listings.
-- The "Share Page & QR" button in the Our Listings detail popup links to these pages.
-- **Flyer PDFs:** save each home's flyer (front + back combined) as `flyers/<slug>.pdf`
-  (for example `flyers/15421-sentinel.pdf`) and run `node build-homes.js`. A "Download Flyer (PDF)"
-  button then appears on the home's page and a "Flyer PDF" button in the Our Listings popup.
-  Keep each file under about 5 MB so it opens quickly on phones.
-- **Listing photos + auto flyers:** save photos as `homes/photos/<slug>-1.jpg`, `-2.jpg` (first one is the
-  flyer's main photo). Then run `node build-homes.js`, `python build-flyers.py`, `node build-homes.js`.
-  Homes listed in `flyers/_designed.txt` keep their hand-designed flyer.
-- When adding new for-sale pages, also add them to `sitemap.xml` between the
-  `HOMES:START` / `HOMES:END` markers.
-
----
-
 ## Cookie hunt
 
 The Starbucks cookie-hunt feature uses 3 Vercel serverless functions in
