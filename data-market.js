@@ -228,7 +228,8 @@ var MONTHLY_HISTORY = {
   '2026-07': { count:65, medianPrice:350000, medianPsf:201.5, avgDom:80 },
   '2026-08': { count:64, medianPrice:361000, medianPsf:215.2, avgDom:94 },
   '2026-09': { count:59, medianPrice:345000, medianPsf:200.0, avgDom:85 },
-  '2026-10': { count:73, medianPrice:369900, medianPsf:217.4, avgDom:47 }
+  '2026-10': { count:73, medianPrice:369900, medianPsf:217.4, avgDom:47 },
+  '2026-11': { count:47, medianPrice:367000, medianPsf:219.9, avgDom:54 }
 };
 
 var MARKET_DYNAMICS = {
@@ -682,7 +683,63 @@ var MONTHS_2026 = {
   aug: null,
   sep: null,
   oct: null,
-  nov: null,
+  nov: { label:"November",count:47,avg:"$394K",psf:"$220",dom:"54 days",vol:"$18.50M",
+    insight1:{val:"$710,000",desc:"13712 W ELMBROOK DR, a 3 bed / 3 bath of 2,250 sq ft built 1987, was the largest sale of the month at 79 days on market."},
+    insight2:{val:"$149.89/sq ft",desc:"13423 W DESERT GLEN DR, a CN home of 1,401 sq ft from 1979, sold for $210,000 and gave the best value per square foot."},
+    insight3:{val:"2 Days on Market",desc:"21010 N LIMOUSINE DR sold in 2 days for $420,000, a 2 bed / 3 bath of 2,015 sq ft."},
+    fast:7,normal:33,slow:7,avgDomNum:54,
+    buckets:[{lbl:"Under $300K",n:13,pct:27.7,hi:false},{lbl:"$300K – $400K",n:15,pct:31.9,hi:true},{lbl:"$400K – $500K",n:9,pct:19.1,hi:false},{lbl:"$500K – $600K",n:5,pct:10.6,hi:false},{lbl:"$600K+",n:5,pct:10.6,hi:false}],
+    medianPrice:"$367,000",pctSweet:32,
+    lonaQuote:"November closed with <strong>47 sales</strong> and <strong>$18.50M</strong> in volume. <strong>7 homes</strong> sold in 14 days or less, while the average days on market was <strong>54</strong>.",
+    data:[
+      {n:1,addr:"16133 W HERITAGE DR",price:358000,type:"SF",beds:2,baths:2,sqft:1336,psf:267.96,yr:1994,dom:19,model:"Rio Verde",name:""},
+      {n:2,addr:"18007 N CONQUISTADOR DR",price:335000,type:"SF",beds:2,baths:2,sqft:1780,psf:188.2,yr:1979,dom:63,model:"Annapolis",name:"Annapolis"},
+      {n:3,addr:"19415 N 142ND DR",price:615000,type:"SF",beds:3,baths:3,sqft:2271,psf:270.81,yr:1986,dom:28,model:"San Carlos H-8506-",name:"Sun City West - Golf View"},
+      {n:4,addr:"17802 N 130TH AVE",price:299000,type:"SF",beds:3,baths:2,sqft:1416,psf:211.16,yr:1979,dom:117,model:"",name:"SUN CITY WEST"},
+      {n:5,addr:"13423 W DESERT GLEN DR",price:210000,type:"CN",beds:2,baths:2,sqft:1401,psf:149.89,yr:1979,dom:53,model:"",name:"Sun City West"},
+      {n:6,addr:"19819 N 129TH DR",price:285000,type:"SF",beds:2,baths:2,sqft:1738,psf:163.98,yr:1979,dom:148,model:"H-7651",name:"Cranbrook"},
+      {n:7,addr:"13207 W GAUCHO DR",price:324000,type:"SF",beds:2,baths:2,sqft:1610,psf:201.24,yr:1979,dom:37,model:"Annapolis",name:"Sun City West"},
+      {n:8,addr:"15324 W ARZON WAY",price:309000,type:"SF",beds:2,baths:2,sqft:1254,psf:246.41,yr:1997,dom:34,model:"C2665",name:""},
+      {n:9,addr:"14713 W SENTINEL DR",price:381850,type:"SF",beds:2,baths:2,sqft:1732,psf:220.47,yr:1992,dom:97,model:"P2604",name:""},
+      {n:10,addr:"15108 W VIA MANANA --",price:361000,type:"SF",beds:2,baths:2,sqft:1547,psf:233.35,yr:1996,dom:24,model:"P2618",name:"Havasu"},
+      {n:11,addr:"14420 W TRADING POST DR",price:465000,type:"SF",beds:2,baths:2,sqft:2183,psf:213.01,yr:1991,dom:3,model:"Remington",name:""},
+      {n:12,addr:"13729 W FRANCISCAN DR",price:429995,type:"SF",beds:3,baths:2,sqft:2528,psf:170.09,yr:1986,dom:38,model:"San Simeon",name:"San Simeon"},
+      {n:13,addr:"19059 N STAR RIDGE DR",price:225000,type:"SF",beds:1,baths:1,sqft:994,psf:226.36,yr:1978,dom:32,model:"VA7851",name:"SCW Vacation Villas"},
+      {n:14,addr:"13327 W BOLERO DR",price:249900,type:"CN",beds:2,baths:2,sqft:1138,psf:219.6,yr:1984,dom:33,model:"",name:""},
+      {n:15,addr:"20602 N NATCHEZ DR",price:435000,type:"SF",beds:2,baths:2,sqft:2018,psf:215.56,yr:1990,dom:193,model:"",name:""},
+      {n:16,addr:"19602 N KEYSTONE DR",price:375000,type:"SF",beds:2,baths:2,sqft:1735,psf:216.14,yr:1986,dom:75,model:"GRANADA",name:""},
+      {n:17,addr:"12903 W PAINTBRUSH DR",price:630000,type:"SF",beds:2,baths:2,sqft:2837,psf:222.07,yr:1982,dom:25,model:"La Salle",name:"La Salle"},
+      {n:18,addr:"13523 W CAVALCADE DR",price:300000,type:"SF",beds:2,baths:2,sqft:1254,psf:239.23,yr:1995,dom:73,model:"Paradise",name:"Paradise"},
+      {n:19,addr:"14134 W PECOS LN",price:485000,type:"SF",beds:2,baths:3,sqft:2182,psf:222.27,yr:1994,dom:44,model:"P2607",name:"Cottonwood"},
+      {n:20,addr:"19026 N CAMINO DEL SOL DR",price:197500,type:"SF",beds:1,baths:1,sqft:1150,psf:171.74,yr:1978,dom:70,model:"",name:""},
+      {n:21,addr:"21010 N LIMOUSINE DR",price:420000,type:"SF",beds:2,baths:3,sqft:2015,psf:208.44,yr:1993,dom:2,model:"P2606",name:"Pinetop+golf cart storage"},
+      {n:22,addr:"13919 W JAGUAR DR",price:640000,type:"SF",beds:2,baths:2,sqft:2103,psf:304.33,yr:1988,dom:3,model:"H8506 San Carlos",name:"San Carlos H8506 Reno'd"},
+      {n:23,addr:"22101 N VETERANS DR",price:395000,type:"SF",beds:3,baths:3,sqft:2367,psf:166.88,yr:1995,dom:274,model:"",name:""},
+      {n:24,addr:"13287 W ALEPPO DR",price:174900,type:"TH",beds:1,baths:1,sqft:864,psf:202.43,yr:1979,dom:16,model:"G7631",name:"Garden Apartment"},
+      {n:25,addr:"19614 N BELLWOOD DR",price:467000,type:"SF",beds:2,baths:2,sqft:1650,psf:283.03,yr:1985,dom:100,model:"P8541 CUSTOM",name:"DEL MAR EXPANDED"},
+      {n:26,addr:"13943 W VIA TERCERO AVE",price:700360,type:"SF",beds:2,baths:3,sqft:2910,psf:240.67,yr:1997,dom:55,model:"E2609",name:"Scottsdale"},
+      {n:27,addr:"13712 W ELMBROOK DR",price:710000,type:"SF",beds:3,baths:3,sqft:2250,psf:315.56,yr:1987,dom:79,model:"San Carlos",name:"Golf Course Lot"},
+      {n:28,addr:"15141 W HORSEMAN LN",price:580000,type:"SF",beds:3,baths:2,sqft:2257,psf:256.98,yr:1995,dom:15,model:"",name:"Lakeside Expanded"},
+      {n:29,addr:"17406 N 130TH AVE",price:260000,type:"SF",beds:2,baths:2,sqft:1496,psf:173.8,yr:1980,dom:23,model:"Woodbury",name:""},
+      {n:30,addr:"15621 W WHITEWOOD DR",price:441875,type:"SF",beds:2,baths:3,sqft:2015,psf:219.29,yr:1992,dom:66,model:"Pinetop",name:"Pine Top"},
+      {n:31,addr:"21823 N MAYA CT",price:266000,type:"SF",beds:2,baths:3,sqft:1361,psf:195.44,yr:1997,dom:30,model:"",name:""},
+      {n:32,addr:"14201 W PARADA DR",price:536000,type:"SF",beds:2,baths:3,sqft:2033,psf:263.65,yr:1994,dom:36,model:"P2605 (Ventana)",name:""},
+      {n:33,addr:"13503 W ALEPPO DR",price:268000,type:"SF",beds:2,baths:2,sqft:1221,psf:219.49,yr:1979,dom:15,model:"G7633 Expanded",name:"Patio Home"},
+      {n:34,addr:"14717 W BUTTONWOOD DR",price:325000,type:"SF",beds:2,baths:2,sqft:1518,psf:214.1,yr:1988,dom:62,model:"H8516",name:""},
+      {n:35,addr:"19949 N GREENVIEW DR",price:310000,type:"SF",beds:2,baths:2,sqft:1396,psf:222.06,yr:1992,dom:35,model:"C2563",name:"REMODELED FIESTA"},
+      {n:36,addr:"23209 N 145TH AVE",price:450000,type:"SF",beds:3,baths:2,sqft:1866,psf:241.16,yr:1995,dom:22,model:"P2615 Clifton",name:"Clifton P2615"},
+      {n:37,addr:"15712 W SENTINEL DR",price:345000,type:"SF",beds:2,baths:2,sqft:1320,psf:261.36,yr:1993,dom:52,model:"",name:"Sun City West"},
+      {n:38,addr:"13206 W BEARDSLEY RD",price:439000,type:"SF",beds:2,baths:2,sqft:1995,psf:220.05,yr:1980,dom:5,model:"H766",name:"ANNAPOLIS"},
+      {n:39,addr:"15013 W SENTINEL DR",price:379900,type:"SF",beds:2,baths:2,sqft:1670,psf:227.49,yr:1992,dom:4,model:"",name:""},
+      {n:40,addr:"12616 W SENECA DR",price:284000,type:"GT",beds:2,baths:2,sqft:1766,psf:160.82,yr:1979,dom:14,model:"",name:""},
+      {n:41,addr:"17211 N DESERT GLEN DR",price:329000,type:"SF",beds:2,baths:2,sqft:1908,psf:172.43,yr:1986,dom:54,model:"H8504",name:""},
+      {n:42,addr:"15821 W HURON DR",price:555000,type:"SF",beds:2,baths:3,sqft:2015,psf:275.43,yr:1993,dom:61,model:"Redesigned Pinetop",name:"Sun City West"},
+      {n:43,addr:"14033 W VIA TERCERO --",price:510000,type:"SF",beds:2,baths:3,sqft:2164,psf:235.67,yr:1995,dom:18,model:"P2607",name:"Cottonwood"},
+      {n:44,addr:"18850 N 130TH AVE",price:285000,type:"GT",beds:2,baths:2,sqft:1811,psf:157.37,yr:1979,dom:186,model:"D7624",name:"Gemini Twin"},
+      {n:45,addr:"14628 W GANADO DR",price:367000,type:"SF",beds:2,baths:2,sqft:1669,psf:219.89,yr:1995,dom:84,model:"P2603",name:"Safford"},
+      {n:46,addr:"14412 W ROBERTSON DR",price:500000,type:"SF",beds:2,baths:2,sqft:1858,psf:269.11,yr:1997,dom:12,model:"P2621",name:"FLAGSTAFF, CASITA , GOLF"},
+      {n:47,addr:"12415 W FLAGSTONE DR",price:295000,type:"SF",beds:2,baths:2,sqft:1953,psf:151.05,yr:1981,dom:25,model:"",name:"Sun City West"}
+    ] },
   dec: null,
   apr: {
     label:'April',count:121,avg:'$372K',psf:'$215',dom:'76 days',vol:'$45M',
@@ -22389,6 +22446,75 @@ function sortAndRender() {
     return sortAsc?(av>bv?1:av<bv?-1:0):(av<bv?1:av>bv?-1:0);
   });
   renderTable(filtered);
+}
+
+// ── Re-bind the month data after a community data file loads ──────────
+// This file is shared. The Corte Bella, Grand and Sun City closings pages
+// load it FIRST and their own data file SECOND, and that second file
+// replaces the MONTHS_<year> globals. MONTHS and YEAR_DATASETS were built
+// from the Sun City West objects while this file was parsing, so all three
+// pages rendered Sun City West sales. Each page calls this after its own
+// data file to rebuild from whatever MONTHS_<year> are now defined.
+//
+// It also recomputes which year and month buttons are greyed out. Those
+// were hardcoded in the markup, so they went stale the moment a refresh
+// added a month: June through October held real sales while every tab from
+// June on was still greyed out and tooltipped "data not yet uploaded".
+function initMonthData() {
+  var seq = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  // An empty data array still counts as no data: every community file
+  // carries dec: {..., data: []} ahead of the month, and treating that
+  // as present selected December and rendered an empty table.
+  function hasMonth(set, k) {
+    return !!(set && set[k] && set[k].data && set[k].data.length);
+  }
+  function hasAny(set) {
+    for (var i = 0; i < seq.length; i++) if (hasMonth(set, seq[i])) return true;
+    return false;
+  }
+
+  var sets = {};
+  for (var y = 2010; y <= new Date().getFullYear() + 1; y++) {
+    var v = window['MONTHS_' + y];
+    if (v) sets[String(y)] = v;
+  }
+  var years = Object.keys(sets).filter(function (k) { return hasAny(sets[k]); }).sort();
+  if (!years.length) return;
+  YEAR_DATASETS = sets;
+
+  var params = new URLSearchParams(window.location.search);
+  var wantYear = params.get('year');
+  var wantMonth = params.get('month');
+
+  var year = years[years.length - 1];
+  if (wantYear && hasAny(sets[wantYear])) year = wantYear;
+  else if (hasAny(sets[currentYear])) year = currentYear;
+  currentYear = year;
+  MONTHS = sets[year];
+
+  document.querySelectorAll('.year-btn').forEach(function (b) {
+    var y = b.getAttribute('data-year') || b.textContent.trim();
+    b.classList.toggle('no-data', !hasAny(sets[y]));
+    b.classList.toggle('active', y === year);
+  });
+  document.querySelectorAll('.tab-btn').forEach(function (b, i) {
+    if (seq[i]) b.classList.toggle('no-data', !hasMonth(MONTHS, seq[i]));
+  });
+
+  var latest = null;
+  for (var i = 0; i < seq.length; i++) if (hasMonth(MONTHS, seq[i])) latest = seq[i];
+  var target = hasMonth(MONTHS, wantMonth) ? wantMonth : latest;
+  if (typeof miSearchAll !== 'undefined') miSearchAll = null;
+  if (target) switchTab(target);
+
+  // Re-point the tooltips, which were written against the old greyed state.
+  document.querySelectorAll('.tab-btn').forEach(function (b) {
+    var label = b.textContent.trim();
+    b.setAttribute('data-tip', b.classList.contains('no-data')
+      ? label + ' data not yet uploaded for this year.'
+      : 'View ' + label + ' closings');
+    b.setAttribute('data-tip-pos', 'below');
+  });
 }
 
 // Auto-load most recent month that has data — OR honor URL params (?year=2024&month=apr)
