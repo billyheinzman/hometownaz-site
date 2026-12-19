@@ -65,7 +65,14 @@
       beds: 3, baths: 2, sqft: 1586, psf: 362.48, yr: 1988,
       dom: 19, lotsqft: 8568,
       model: '', marketing: 'Hillsdale',
-      status: 'active', photo: '',
+      status: 'active',
+      // MLS feed never carries this home, so its photos are set here by hand.
+      photo: 'https://images.homes.com/listings/102/0852611415-964721732/1948-e-morrow-dr-phoenix-az-primaryphoto.jpg',
+      extraPhotos: [
+        'https://images.homes.com/listings/214/2852611415-964721732/1948-e-morrow-dr-phoenix-az-buildingphoto-5.jpg',
+        'https://images.homes.com/listings/214/1001076415-964721732/1948-e-morrow-dr-phoenix-az-buildingphoto-6.jpg',
+        'https://images.homes.com/listings/214/6852611415-964721732/1948-e-morrow-dr-phoenix-az-buildingphoto-7.jpg'
+      ],
       lat: 33.6565, lon: -112.0395, zip: '85024',
       subdiv: 'HILLSDALE LOT 1-106 TR A',
       remarks: 'Single-level Hillsdale home on a cul-de-sac lot. New in 2026: roof, HVAC, water heater and every kitchen appliance. Granite counters in the kitchen and both baths, tile in the main living areas, laminate in the bedrooms, fresh paint and new fixtures throughout. PebbleTec pool with new pump, filter and valve, resurfaced decking, and a fenced gated yard. Video doorbell and cameras convey.',

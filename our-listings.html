@@ -1841,6 +1841,7 @@ body.fp-open { overflow: hidden; }
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script type="application/ld+json">[
   {
     "@context": "https://schema.org",
@@ -2094,7 +2095,8 @@ body.fp-open { overflow: hidden; }
 <div class="detail-modal-backdrop" id="detailModalBackdrop" onclick="closeDetails()"></div>
 
 <script src="data-listings.js?v=20261216"></script>
-<script src="listings-data-patch.js?v=20261115"></script>
+<script src="listings-data-patch.js?v=20261219"></script>
+<script src="homes/flyers.js?v=20261219"></script>
 <script>
 // ============================================
 // OUR LISTINGS — Active / Pending / Sold viewer
@@ -2220,9 +2222,39 @@ function primaryPhoto(l) {
 
 // Get the full photo list for a listing, falling back to single photo
 function allPhotos(l) {
-  if (l && l.gallery && l.gallery.length > 0) return l.gallery.slice();
-  if (l && l.photo) return [l.photo.replace(/^http:\/\//, 'https://')];
-  return [];
+  var out = [];
+  if (l && l.gallery && l.gallery.length > 0) out = l.gallery.slice();
+  else if (l && l.photo) out = [l.photo.replace(/^http:\/\//, 'https://')];
+  if (l && l.extraPhotos) out = out.concat(l.extraPhotos);
+  return out;
+}
+
+// ---- Each home's own page: hometownaz.com/homes/<slug> -------------------------
+// Same slug rule as build-homes.js, so links and QR codes always match.
+var SLUG_DIRS = { N:1, S:1, E:1, W:1, NE:1, NW:1, SE:1, SW:1 };
+var SLUG_SUFFIX = { LN:1, DR:1, AVE:1, ST:1, RD:1, CT:1, CIR:1, WAY:1, BLVD:1, PL:1, TER:1, TRL:1, PKWY:1, LOOP:1 };
+function homeSlug(l) {
+  if (!l || !l.addr) return '';
+  var t = String(l.addr).toUpperCase().replace(/--/g, ' ').trim().split(/\s+/);
+  var out = [t[0]];
+  for (var i = 1; i < t.length; i++) {
+    if (i === 1 && SLUG_DIRS[t[i]]) continue;
+    if (SLUG_SUFFIX[t[i]]) continue;
+    out.push(t[i].replace(/[^A-Z0-9]/g, ''));
+  }
+  return out.filter(Boolean).join('-').toLowerCase();
+}
+function homePageUrl(l) { return 'https://hometownaz.com/homes/' + homeSlug(l); }
+// Extra photos dropped in homes/photos (listed in homes/homes.json) for the flyer
+var HOME_EXTRA_PHOTOS = {};
+try {
+  fetch('homes/homes.json').then(function(r){ return r.ok ? r.json() : []; }).then(function(arr){
+    (arr || []).forEach(function(h){ if (h.slug && h.photos) HOME_EXTRA_PHOTOS[h.slug] = h.photos; });
+  }).catch(function(){});
+} catch(e) {}
+function findKeyBySlug(slug) {
+  for (var k in LISTING_BY_KEY) { if (homeSlug(LISTING_BY_KEY[k]) === slug) return k; }
+  return null;
 }
 
 // Check if we have a watermarked floor plan for this listing
@@ -2988,12 +3020,14 @@ function openDetails(key) {
 
   // Build gallery slides — dedupe photo-2 which is just the cover thumbnail repeated
   var galleryUrls = [];
+  var fullSet = HOME_EXTRA_PHOTOS[homeSlug(l)] || [];
   if (l.gallery && l.gallery.length > 0) {
     // photo-1 and photo-2 are typically duplicates from MLS export — keep only one
     galleryUrls = [l.gallery[0]].concat(l.gallery.slice(2));
   } else if (photoUrl) {
     galleryUrls = [photoUrl];
   }
+  if (fullSet.length >= 5) galleryUrls = fullSet.slice();
   var galleryHtml = '';
   if (galleryUrls.length > 0) {
     var slides = galleryUrls.map(function(u){
@@ -3051,19 +3085,24 @@ function openDetails(key) {
             return '';
           })() +
           '<button class="listing-btn outline" onclick="generateFlyer(\'' + key + '\')">📄 Print Flyer</button>' +
+          (window.HOME_FLYERS && HOME_FLYERS[homeSlug(l)] ? '<a href="' + HOME_FLYERS[homeSlug(l)] + '" target="_blank" rel="noopener" class="listing-btn outline">⬇️ Download Flyer</a>' : '') +
+          '<a href="/homes/' + homeSlug(l) + '" class="listing-btn outline">🔗 Home Page &amp; QR Code</a>' +
           '<a href="https://www.zillow.com/homes/' + addrEsc + '_rb/" target="_blank" rel="noopener" class="listing-btn outline">🏠 On Zillow</a>' +
           '<a href="tel:+16232036271" class="listing-btn">📞 Call Lona</a>' +
+          '<a href="sms:+14802973830?&body=' + encodeURIComponent('Hi Billy, I would like to see ' + addr + '. ' + homePageUrl(l)) + '" class="listing-btn">💬 Text Billy</a>' +
           '<a href="mailto:azlonaking@gmail.com?subject=' + encodeURIComponent('Question about ' + addr) + '" class="listing-btn">✉️ Email</a>' +
         '</div>' +
       '</div>' +
     '</div>';
 
   var backdrop = document.getElementById('detailModalBackdrop');
+  try { if (homeSlug(l)) history.replaceState(null, '', '#' + homeSlug(l)); } catch(e) {}
   backdrop.innerHTML = html;
   backdrop.classList.add('active');
   document.body.classList.add('modal-open');
 }
 function closeDetails() {
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
   var backdrop = document.getElementById('detailModalBackdrop');
   backdrop.classList.remove('active');
   backdrop.innerHTML = '';
@@ -3469,68 +3508,181 @@ function openCompare() {
 function generateFlyer(key) {
   var l = LISTING_BY_KEY[key];
   if (!l) return;
-  var addr = titleCaseAddr(l.addr);
-  var price = fmtPrice(l.price || l.soldPrice);
-  var photoUrl = primaryPhoto(l);
-  var statusLabel = { active:'ACTIVE', pending:'PENDING', sold:'SOLD' }[l._status] || '';
-  var typeMap = { SF: 'Single Family', TH: 'Townhouse', PH: 'Patio Home', GT: 'Gemini/Twin', VA: 'Vacation Apt' };
-  var typeLabel = typeMap[l.type] || l.type || '';
+  var esc = escapeHtml;
+  var addr = String(l.addr || '').replace(/--/g, '').trim().split(/\s+/).map(function(w, i){
+    if (/^\d/.test(w) || /^#/.test(w) || (i === 1 && /^(N|S|E|W)$/.test(w))) return w;
+    return w.charAt(0) + w.slice(1).toLowerCase();
+  }).join(' ');
+  var slug = homeSlug(l);
+  var isCode = function(m){ return !m || /^[A-Z]{0,2}\d/.test(m) || /^PLAN/i.test(m) || /SUN CITY|HILLSDALE/i.test(m); };
+  var nice = function(m){ return String(m).split(',')[0].trim().toLowerCase().replace(/\b\w/g, function(c){ return c.toUpperCase(); }); };
+  var modelName = !isCode(l.marketing) ? nice(l.marketing) : (!isCode(l.model) ? nice(l.model) : '');
+  var pageUrl = homePageUrl(l);
+  var abs = function(p){ try { return new URL(p, location.href).href; } catch(e) { return p; } };
+  var money = function(n){ return n ? '$' + Number(n).toLocaleString('en-US') : ''; };
+  var num = function(n){ return n ? Number(n).toLocaleString('en-US') : ''; };
+  var statusLabel = { active:'FOR SALE', pending:'UNDER CONTRACT', sold:'SOLD' }[l._status] || '';
+  if (l._status === 'pending' && l.acceptingBackups) statusLabel = 'ACCEPTING BACKUP OFFERS';
+  var typeMap = { SF: 'Single Family', TH: 'Townhouse', PH: 'Patio Home', GT: 'Gemini/Twin', VA: 'Vacation Apt', CN: 'Condo' };
+  var typeLabel = l.dwelling || typeMap[l.type] || l.type || '';
+  var cityMap = { '85375':'Sun City West', '85374':'Surprise', '85387':'Surprise', '85024':'Phoenix', '85351':'Sun City', '85373':'Sun City' };
+  var city = cityMap[l.zip] || 'Sun City West';
+  var sub = String(l.subdiv || '').toUpperCase();
+  var community = sub.indexOf('SUN CITY GRAND') >= 0 ? 'The Grand' : sub.indexOf('SUN CITY WEST') >= 0 ? 'Sun City West' :
+    sub.indexOf('CORTE BELLA') >= 0 ? 'Corte Bella' : (l.zip === '85351' || l.zip === '85373') ? 'Sun City' : titleCaseAddr(l.marketing || '');
+  var is55 = /SUN CITY|CORTE BELLA|GRAND/.test(sub) || l.zip === '85375';
+
+  // Photos: cover first, then the rest (skip the duplicate cover thumbnail in local galleries)
+  var pics = [];
+  if (l.gallery && l.gallery.length) pics = [l.gallery[0]].concat(l.gallery.slice(2));
+  else if (l.photo) pics = [l.photo.replace(/^http:\/\//, 'https://')];
+  if (l.extraPhotos) pics = pics.concat(l.extraPhotos);
+  var fullSet = HOME_EXTRA_PHOTOS[slug] || [];
+  if (fullSet.length >= 5) pics = fullSet.slice();
+  else fullSet.forEach(function(p){ if (pics.indexOf(p) < 0) pics.push(p); });
+  pics = pics.map(abs);
+  var cover = pics[0] || '';
+  var strip = pics.length >= 5 ? pics.slice(1, 4) : [];
+  var more = pics.slice(1 + strip.length, 7 + strip.length);
+  var fp = floorPlanUrl(l) ? abs(floorPlanUrl(l)) : '';
+  if (fp && more.length > 3) more = more.slice(0, 3);   // keep the back to one page when a floor plan is shown
+
+  // Highlights pulled from the MLS remarks (starred lists or sentences)
+  var rem = String(l.remarks || '');
+  var parts = (rem.split('*').length > 3 ? rem.split('*') : rem.split(/(?<=[a-z]{3}[.!])\s+(?=[A-Z])|(?<=[A-Z]{3}[.!])\s+(?=[A-Z])/))
+    .map(function(t){ return t.replace(/\s+/g, ' ').replace(/^[\s,.;:]+|[\s,.;:]+$/g, ''); })
+    .reduce(function(acc, t){ return acc.concat(t.length > 120 ? t.split(/,\s+(?=[A-Za-z])/) : [t]); }, [])
+    .map(function(t){ t = t.replace(/^[\s,.;:]+|[\s,.;:]+$/g, ''); t = /[a-z]/.test(t) ? t : t.charAt(0) + t.slice(1).toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); })
+    .filter(function(t){ return t.length > 6 && t.length < 130; });
+  var highlights = parts.slice(0, 10);
+
+  var specs = [
+    [l.beds, 'Bedrooms'], [l.baths, 'Baths'], [num(l.sqft), 'Sq Ft'],
+    [l.yr, 'Year Built'], [num(l.lotsqft), 'Lot Sq Ft'],
+    [l.garage ? l.garage + ' Car' : (l.carport ? l.carport + ' Carport' : ''), 'Garage']
+  ].filter(function(s){ return s[0]; });
+
+  var details = [
+    ['Community', community + (is55 ? ' (55+)' : '')],
+    ['Subdivision', titleCaseAddr(l.subdiv || '')],
+    ['Model', modelName ? modelName + (l.model && isCode(l.model) && !/^PLAN/i.test(l.model) ? ' (' + l.model + ')' : '') : (l.model || '')],
+    ['Home Type', typeLabel],
+    ['Bedrooms | Baths', (l.beds || '') + ' | ' + (l.baths || '')],
+    ['Living Area', l.sqft ? num(l.sqft) + ' sq ft' : ''],
+    ['Price per Sq Ft', l.psf ? '$' + Math.round(l.psf) : ''],
+    ['Lot Size', l.lotsqft ? num(l.lotsqft) + ' sq ft' : ''],
+    ['Garage', l.garage ? l.garage + ' car' : ''],
+    ['Carport', l.carport ? l.carport + ' space' + (l.carport > 1 ? 's' : '') : ''],
+    ['Pool', l.pool ? 'Yes' : ''],
+    ['Arizona Room', l.azRoom ? 'Yes' : ''],
+    ['Golf Course Lot', l.golfLot ? 'Yes' : ''],
+    ['Year Built', l.yr || ''],
+    ['MLS Number', l.mls || '']
+  ].filter(function(d){ return d[1] && String(d[1]).replace(/[\s|]/g, ''); });
+
+  var qrSvg = '';
+  try { if (window.qrcode) { var q = qrcode(0, 'M'); q.addData(pageUrl); q.make(); qrSvg = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); } } catch(e) {}
+  var priceLine = l._status === 'sold' ? 'Sold for ' + money(l.soldPrice || l.price) : money(l.price);
+  var contact =
+    '<div class="who"><b>Lona King</b><span>(623) 203-6271</span><span>azlonaking@gmail.com</span></div>' +
+    '<div class="who"><b>Billy Heinzman</b><span>(480) 297-3830</span><span>billyheinzman@gmail.com</span></div>';
+  var legal = 'HomeSmart | 13576 W Camino Del Sol, Suite 22, Sun City West, AZ 85375 | hometownaz.com<br>' +
+    'Information deemed reliable but not guaranteed. Buyer to verify all facts. Equal Housing Opportunity.';
 
   var w = window.open('', '_blank');
   if (!w) { alert('Pop-up blocker prevented the flyer from opening. Allow pop-ups for this site.'); return; }
   var doc = w.document;
   doc.open();
-  doc.write('<!DOCTYPE html><html><head><title>Flyer — ' + addr + '</title>' +
-    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Merriweather:wght@700&display=swap" rel="stylesheet">' +
+  doc.write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Flyer | ' + esc(addr) + '</title>' +
+    '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">' +
     '<style>' +
+    '@page { size: letter; margin: 0.35in; }' +
     '* { box-sizing: border-box; margin: 0; padding: 0; }' +
-    'body { font-family: "Inter", sans-serif; color: #2a2a2a; background: #f5f1ea; padding: 28px; }' +
-    '.flyer { max-width: 800px; margin: 0 auto; background: #fff; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }' +
-    '.flyer-hero { background: #2d3d2e; color: #fff; padding: 22px 28px; display: flex; justify-content: space-between; align-items: center; }' +
-    '.flyer-status { background: #c8622a; color: #fff; padding: 4px 14px; border-radius: 20px; font-size: 11px; font-weight: 800; letter-spacing: 0.16em; }' +
-    '.flyer-brand { font-family: "Merriweather", serif; font-size: 18px; }' +
-    '.flyer-photo { width: 100%; height: 360px; background: #ede8df; object-fit: cover; display: block; }' +
-    '.flyer-body { padding: 28px; }' +
-    '.flyer-addr { font-family: "Merriweather", serif; font-size: 28px; color: #2d3d2e; margin-bottom: 6px; }' +
-    '.flyer-marketing { color: #c8622a; font-weight: 700; font-size: 16px; margin-bottom: 18px; letter-spacing: 0.04em; }' +
-    '.flyer-price { font-family: "Merriweather", serif; font-size: 42px; color: #a14d1f; margin-bottom: 8px; }' +
-    '.flyer-pricemeta { color: #7a6e60; margin-bottom: 22px; font-size: 14px; }' +
-    '.flyer-specs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 22px; padding: 16px 0; border-top: 1px solid #ddd; border-bottom: 1px solid #ddd; }' +
-    '.flyer-spec { text-align: center; }' +
-    '.flyer-spec-val { font-family: "Merriweather", serif; font-size: 22px; color: #2d3d2e; }' +
-    '.flyer-spec-lbl { font-size: 11px; color: #7a6e60; text-transform: uppercase; letter-spacing: 0.1em; margin-top: 4px; }' +
-    '.flyer-remarks { line-height: 1.7; font-size: 13.5px; color: #444; margin-bottom: 22px; }' +
-    '.flyer-footer { background: #2d3d2e; color: #fff; padding: 18px 28px; text-align: center; font-size: 13px; line-height: 1.6; }' +
-    '.flyer-footer strong { color: #e8a040; }' +
-    '.print-btn { position: fixed; top: 14px; right: 14px; background: #c8622a; color: #fff; border: none; padding: 10px 22px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 14px; }' +
-    '@media print { body { background: #fff; padding: 0; } .flyer { box-shadow: none; max-width: 100%; } .print-btn { display: none; } }' +
+    'body { font-family: Inter, sans-serif; color: #333; background: #eee; }' +
+    '.page { width: 7.8in; min-height: 10.3in; margin: 20px auto; background: #fff; padding: 0.3in 0.35in; display: flex; flex-direction: column; box-shadow: 0 2px 12px rgba(0,0,0,.15); }' +
+    '.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid #2d3d2e; padding-bottom: 8px; margin-bottom: 12px; }' +
+    '.brand { font-family: Merriweather, serif; font-weight: 700; color: #2d3d2e; font-size: 15px; }' +
+    '.brand small { display: block; font-family: Inter, sans-serif; font-weight: 600; color: #c8622a; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; margin-top: 2px; }' +
+    '.status { border: 1.5px solid #c8622a; color: #c8622a; font-weight: 700; font-size: 11px; letter-spacing: .16em; padding: 5px 12px; border-radius: 3px; }' +
+    '.strip { display: flex; gap: 6px; margin-top: 6px; } .strip img { flex: 1; width: 0; height: 1.25in; object-fit: cover; border: 1px solid #ccc; }' +
+    '.cover { width: 100%; height: 3.55in; object-fit: cover; display: block; border: 1px solid #ccc; }' +
+    '.nophoto { width: 100%; height: 1.2in; border: 1px dashed #bbb; display: flex; align-items: center; justify-content: center; color: #999; font-size: 12px; }' +
+    '.head { display: flex; justify-content: space-between; align-items: flex-end; margin: 14px 0 4px; gap: 16px; }' +
+    '.addr { font-family: Merriweather, serif; font-size: 25px; color: #2d3d2e; line-height: 1.15; }' +
+    '.city { color: #7a6e60; font-size: 13px; margin-top: 3px; }' +
+    '.price { font-family: Merriweather, serif; font-size: 30px; color: #c8622a; font-weight: 700; white-space: nowrap; text-align: right; }' +
+    '.price small { display: block; font-family: Inter, sans-serif; font-size: 11px; color: #7a6e60; font-weight: 400; }' +
+    '.specs { display: flex; border-top: 1px solid #ccc; border-bottom: 1px solid #ccc; margin: 12px 0 14px; }' +
+    '.spec { flex: 1; text-align: center; padding: 8px 4px; border-right: 1px solid #e3ddd2; }' +
+    '.spec:last-child { border-right: none; }' +
+    '.spec b { display: block; font-family: Merriweather, serif; font-size: 17px; color: #2d3d2e; }' +
+    '.spec span { font-size: 9px; color: #7a6e60; text-transform: uppercase; letter-spacing: .1em; }' +
+    'h3 { font-family: Merriweather, serif; color: #2d3d2e; font-size: 14px; margin: 10px 0 7px; padding-bottom: 4px; border-bottom: 1px solid #e3ddd2; }' +
+    'h3 em { font-style: normal; color: #c8622a; }' +
+    '.hl { columns: 2; column-gap: 22px; list-style: none; font-size: 11.5px; line-height: 1.45; }' +
+    '.hl li { break-inside: avoid; padding-left: 13px; position: relative; margin-bottom: 4px; }' +
+    '.hl li:before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; border: 1.5px solid #c8622a; border-radius: 50%; }' +
+    '.bottom { margin-top: auto; display: flex; gap: 16px; align-items: center; border-top: 1.5px solid #2d3d2e; padding-top: 12px; }' +
+    '.qr { width: 1.05in; height: 1.05in; flex: none; }' +
+    '.qr svg { width: 100%; height: 100%; display: block; }' +
+    '.qrtxt { font-size: 11px; color: #555; line-height: 1.45; flex: 1; }' +
+    '.qrtxt b { color: #c8622a; display: block; font-size: 12.5px; }' +
+    '.contacts { display: flex; gap: 18px; }' +
+    '.who { font-size: 11px; line-height: 1.5; color: #444; }' +
+    '.who b, .who span { display: block; }' +
+    '.who b { color: #2d3d2e; font-size: 12.5px; }' +
+    '.legal { font-size: 8.5px; color: #8a8072; text-align: center; margin-top: 10px; line-height: 1.5; }' +
+    '.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; }' +
+    '.grid.n1 { grid-template-columns: 1fr; } .grid.n2, .grid.n4 { grid-template-columns: repeat(2, 1fr); }' +
+    '.grid img { width: 100%; height: 1.35in; object-fit: cover; display: block; border: 1px solid #ccc; }' +
+    '.grid.n1 img, .grid.n2 img { height: 2.3in; }' +
+    '.cols { display: flex; gap: 20px; }' +
+    '.cols > div { flex: 1; }' +
+    '.desc { font-size: 11px; line-height: 1.5; color: #444; margin-bottom: 12px; }' +
+    'table { width: 100%; border-collapse: collapse; font-size: 11px; }' +
+    'td { padding: 3px 2px; border-bottom: 1px solid #eee5d8; vertical-align: top; }' +
+    'td:first-child { color: #7a6e60; width: 44%; }' +
+    'td:last-child { color: #2d3d2e; font-weight: 600; }' +
+    '.fp { width: 100%; max-height: 2.5in; object-fit: contain; border: 1px solid #ccc; display: block; margin-bottom: 12px; }' +
+    '.tools { position: fixed; top: 14px; right: 14px; }' +
+    '.tools button { background: #c8622a; color: #fff; border: none; padding: 10px 20px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 14px; }' +
+    '@media print { body { background: #fff; } .page { margin: 0; box-shadow: none; width: auto; min-height: 10.2in; padding: 0; page-break-after: always; } .page:last-child { page-break-after: auto; } .tools { display: none; } }' +
     '</style></head><body>' +
-    '<button class="print-btn" onclick="window.print()">📄 Print / Save as PDF</button>' +
-    '<div class="flyer">' +
-      '<div class="flyer-hero">' +
-        '<div class="flyer-brand">Lona King &amp; Billy Heinzman · HomeSmart</div>' +
-        '<div class="flyer-status">' + statusLabel + '</div>' +
-      '</div>' +
-      (photoUrl ? '<img class="flyer-photo" src="' + photoUrl + '" alt="' + addr + '">' : '<div class="flyer-photo"></div>') +
-      '<div class="flyer-body">' +
-        '<div class="flyer-addr">' + addr + '</div>' +
-        '<div class="flyer-marketing">' + (l.marketing || typeLabel) + (l.model ? ' · Model ' + l.model : '') + '</div>' +
-        '<div class="flyer-price">' + price + '</div>' +
-        '<div class="flyer-pricemeta">' + (l.psf ? '$' + l.psf.toFixed(0) + '/sqft' : '') + (l.dom !== undefined && l.dom !== null ? ' · ' + l.dom + ' days on market' : '') + '</div>' +
-        '<div class="flyer-specs">' +
-          '<div class="flyer-spec"><div class="flyer-spec-val">' + (l.beds || '—') + '</div><div class="flyer-spec-lbl">Beds</div></div>' +
-          '<div class="flyer-spec"><div class="flyer-spec-val">' + (l.baths || '—') + '</div><div class="flyer-spec-lbl">Baths</div></div>' +
-          '<div class="flyer-spec"><div class="flyer-spec-val">' + fmtSqft(l.sqft) + '</div><div class="flyer-spec-lbl">Sq Ft</div></div>' +
-          '<div class="flyer-spec"><div class="flyer-spec-val">' + (l.yr || '—') + '</div><div class="flyer-spec-lbl">Year Built</div></div>' +
-        '</div>' +
-        (l.remarks ? '<div class="flyer-remarks">' + escapeHtml(l.remarks) + '</div>' : '') +
-      '</div>' +
-      '<div class="flyer-footer">' +
-        '<strong>Lona King</strong> (623) 203-6271 &nbsp;·&nbsp; <strong>Billy Heinzman</strong> (480) 297-3830<br>' +
-        'azlonaking@gmail.com &nbsp;·&nbsp; HomeSmart, 13551 W. Camino Del Sol, Sun City West, AZ 85375<br>' +
-        '<span style="opacity:0.6">' + (l.mls ? 'MLS ' + l.mls + ' · ' : '') + 'Information deemed reliable but not guaranteed.</span>' +
-      '</div>' +
+    '<div class="tools"><button onclick="window.print()">Print / Save as PDF</button></div>' +
+
+    // ---------- FRONT ----------
+    '<div class="page">' +
+      '<div class="top"><div class="brand">Lona King &amp; Billy Heinzman<small>HomeSmart | Top team in Sun City West over the last 10 years</small></div>' +
+        (statusLabel ? '<div class="status">' + statusLabel + '</div>' : '') + '</div>' +
+      (cover ? '<img class="cover" src="' + esc(cover) + '" alt="' + esc(addr) + '">' : '<div class="nophoto">Photo coming soon</div>') +
+      '<div class="head"><div><div class="addr">' + esc(addr) + '</div>' +
+        '<div class="city">' + esc(city) + ', AZ ' + esc(l.zip || '') + (community && community !== city ? ' | ' + esc(community) : '') +
+        (modelName ? ' | ' + esc(modelName) + ' model' : '') + '</div></div>' +
+        '<div class="price">' + priceLine + (l.psf && l._status !== 'sold' ? '<small>$' + Math.round(l.psf) + ' per sq ft</small>' : '') + '</div></div>' +
+      '<div class="specs">' + specs.map(function(s){ return '<div class="spec"><b>' + esc(s[0]) + '</b><span>' + s[1] + '</span></div>'; }).join('') + '</div>' +
+      (strip.length ? '<div class="strip">' + strip.map(function(p){ return '<img src="' + esc(p) + '" alt="">'; }).join('') + '</div>' : '') +
+      (highlights.length ? '<h3>Home <em>Highlights</em></h3><ul class="hl">' + highlights.map(function(h){ return '<li>' + esc(h) + '</li>'; }).join('') + '</ul>' : '') +
+      '<div class="bottom">' + (qrSvg ? '<div class="qr">' + qrSvg + '</div>' : '') +
+        '<div class="qrtxt"><b>Scan to see every photo</b>Full details, map, floor plan and tour on this home\'s own page:<br>' + esc(pageUrl.replace('https://', '')) + '</div>' +
+        '<div class="contacts">' + contact + '</div></div>' +
+      '<div class="legal">' + legal + '</div>' +
     '</div>' +
+
+    // ---------- BACK ----------
+    '<div class="page">' +
+      '<div class="top"><div class="brand">' + esc(addr) + '<small>' + esc(city) + ', AZ ' + esc(l.zip || '') + ' | ' + priceLine + '</small></div>' +
+        (statusLabel ? '<div class="status">' + statusLabel + '</div>' : '') + '</div>' +
+      (more.length ? '<div class="grid n' + Math.min(more.length, 6) + '">' + more.map(function(p){ return '<img src="' + esc(p) + '" alt="">'; }).join('') + '</div>' : '') +
+      (fp ? '<h3>Floor <em>Plan</em></h3><img class="fp" src="' + esc(fp) + '" alt="Floor plan">' : '') +
+      '<div class="cols">' +
+        '<div>' + (rem ? '<h3>About <em>This Home</em></h3><div class="desc">' + esc(rem) + '</div>' : '') + '</div>' +
+        '<div><h3>Property <em>Details</em></h3><table>' + details.map(function(d){ return '<tr><td>' + d[0] + '</td><td>' + esc(d[1]) + '</td></tr>'; }).join('') + '</table></div>' +
+      '</div>' +
+      '<div class="bottom"><div class="contacts">' + contact + '</div>' +
+        '<div class="qrtxt" style="text-align:right"><b>Call or text us to see it</b>Every one of our listings: hometownaz.com/our-listings.html</div></div>' +
+      '<div class="legal">' + legal + '</div>' +
+    '</div>' +
+
     '</body></html>');
   doc.close();
 }
@@ -3574,7 +3726,24 @@ document.addEventListener('DOMContentLoaded', function(){
   updateCounts();
   renderListings();
   updateCompareBar();
+  openFromHash();
 });
+
+// Deep link: our-listings.html#13664-ravenswood opens that home's details.
+window.addEventListener('hashchange', openFromHash);
+function openFromHash() {
+  var slug = (location.hash || '').replace(/^#/, '').toLowerCase();
+  if (!slug) return;
+  var key = findKeyBySlug(slug);
+  if (!key) {
+    var match = getListingsForStatus('all').filter(function(l){ return homeSlug(l) === slug; })[0];
+    if (!match) return;
+    clearFilters();
+    setStatus(match._status);
+    key = findKeyBySlug(slug);
+  }
+  if (key) openDetails(key);
+}
 </script>
 </body>
 </html>
