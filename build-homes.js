@@ -277,7 +277,7 @@ footer b{color:#fff}footer a{color:var(--gold)}
 .two,.fp,.agents,.share{grid-template-columns:1fr}.hl{grid-template-columns:1fr}.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:130px}
 section{padding:40px 0}h2{font-size:25px}.share .qr{margin:0 auto}
 .mbar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:60;background:#fff;border-top:1px solid var(--border);padding:8px;gap:8px;box-shadow:0 -4px 14px rgba(0,0,0,.08)}
-.mbar a{flex:1;justify-content:center;padding:12px 8px}body{padding-bottom:70px}}
+.mbar a{flex:1;justify-content:center;text-align:center;padding:8px 6px;font-size:13px;line-height:1.3}body{padding-bottom:70px}}
 @media print{.top,.mbar,.lb,#map,.lead,.secnav{display:none!important}.hero{min-height:360px}section{padding:24px 0}}`;
 
 const HEAD = (title, desc, img, url) => `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -371,7 +371,7 @@ ${ldTag}
 <style>${CSS}</style></head><body>
 <header class="top"><div class="in"><a class="brand" href="/our-listings.html"><b>Lona King &amp; Billy Heinzman</b><small>HomeSmart | Retirement community specialists</small></a>
 <nav class="secnav">${navs.map(n => `<a href="#${n[0]}">${n[1]}</a>`).join('')}<a href="/our-listings.html">All Listings</a></nav>
-<a class="topcall" href="tel:+14802973830">Call Billy</a></div></header>
+<a class="topcall" href="tel:+14802973830">(480) 297-3830</a></div></header>
 
 <div class="herowrap"><div class="hero" id="home" ${pics[0] ? `style="background-image:url('${esc(pics[0])}')"` : ''}><div class="in">
  <span class="chip${chipCls}">${esc(chipTxt)}</span>
@@ -382,6 +382,7 @@ ${ldTag}
   <div class="price">${sold ? 'Sold ' : ''}${money(price)}${!sold && l.psf ? `<small>$${Math.round(l.psf)} per sq ft</small>` : ''}</div>
   ${sold ? `<a class="btn o" href="/our-listings.html">See homes for sale now</a>` : `<a class="btn o" href="#showings">Schedule a showing</a>`}
   ${pics.length > 1 ? `<button class="btn ghost" onclick="lbOpen(0)">View all ${pics.length} photos</button>` : ''}
+  ${l.homesUrl ? `<a class="btn ghost" href="${esc(l.homesUrl)}" target="_blank" rel="noopener">On Homes.com</a>` : ''}
  </div>
 </div></div></div>
 <div class="stats"><div class="in">${stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div></div>
@@ -431,8 +432,8 @@ ${l.lat && l.lon ? `<section id="location"><div class="eyebrow">Location</div><h
 
 <section id="${sold ? 'contact' : 'showings'}"><div class="eyebrow">${sold ? 'Get in touch' : 'Private showings'}</div><h2>${sold ? 'Looking for a home like this one?' : 'Want to see it in person?'}</h2>
 <div class="agents">
- <div class="agent"><img src="/lona-headshot.png" alt="Lona King" loading="lazy"><div><b>Lona King</b><div class="r">REALTOR&reg; | Senior specialist | (623) 203-6271</div><div class="acts"><a class="btn o" href="tel:+16232036271">Call Lona</a><a class="btn" href="${smsTo('+16232036271', 'Lona')}">Text Lona</a></div></div></div>
- <div class="agent"><img src="/billy-headshot.png" alt="Billy Heinzman" loading="lazy"><div><b>Billy Heinzman</b><div class="r">REALTOR&reg; | Tech and marketing | (480) 297-3830</div><div class="acts"><a class="btn o" href="tel:+14802973830">Call Billy</a><a class="btn" href="${smsTo('+14802973830', 'Billy')}">Text Billy</a></div></div></div>
+ <div class="agent"><img src="/lona-headshot.png" alt="Lona King" loading="lazy"><div><b>Lona King</b><div class="r">REALTOR&reg; | Senior specialist</div><div class="acts"><a class="btn o" href="tel:+16232036271">(623) 203-6271</a></div></div></div>
+ <div class="agent"><img src="/billy-headshot.png" alt="Billy Heinzman" loading="lazy"><div><b>Billy Heinzman</b><div class="r">REALTOR&reg; | Tech and marketing</div><div class="acts"><a class="btn o" href="tel:+14802973830">(480) 297-3830</a></div></div></div>
 </div>
 ${sold ? '' : `<div class="card lead" id="lead"><h3>Send us a note and we will set it up</h3>
  <form id="leadform" novalidate>
@@ -451,12 +452,12 @@ ${sold ? '' : `<div class="card lead" id="lead"><h3>Send us a note and we will s
  <div class="qr" id="qr" data-url="${l._url}"></div>
  <div><div class="eyebrow">Share this home</div><h2>Take ${esc(addr)} with you</h2>
   <p>Scan the code with a phone camera to open this page, or send it to someone helping you decide.</p>
-  <div class="links"><button class="btn o" onclick="shareIt()">Share or copy link</button><a class="btn" id="qrdl" href="#" download="${l._slug}-qr.gif">Download QR code</a>${flyer ? `<a class="btn" href="${flyer}" target="_blank" rel="noopener" download="${l._slug}-flyer.pdf">Download flyer (PDF)</a>` : ''}<a class="btn" href="/our-listings.html#${l._slug}">Print a flyer</a></div>
+  <div class="links"><button class="btn o" onclick="shareIt()">Share or copy link</button><a class="btn" id="qrdl" href="#" download="${l._slug}-qr.gif">Download QR code</a>${flyer ? `<a class="btn" href="${flyer}" target="_blank" rel="noopener" download="${l._slug}-flyer.pdf">Download flyer (PDF)</a>` : ''}<a class="btn" href="/our-listings.html#${l._slug}">Print a flyer</a>${l.homesUrl ? `<a class="btn" href="${esc(l.homesUrl)}" target="_blank" rel="noopener">See it on Homes.com</a>` : ''}</div>
   <p class="lead-msg" id="sharemsg"></p></div>
 </div></section>
 </main>
 ${FOOT(A.lastUpdated || '')}
-${sold ? '' : `<div class="mbar"><a class="btn o" href="tel:+14802973830">Call</a><a class="btn" href="${smsTo('+14802973830', 'Billy')}">Text</a><a class="btn" href="#showings">Showing</a></div>`}
+${sold ? '' : `<div class="mbar"><a class="btn o" href="tel:+16232036271">Lona<br>(623) 203-6271</a><a class="btn o" href="tel:+14802973830">Billy<br>(480) 297-3830</a></div>`}
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer"><button class="x" onclick="lbClose()" aria-label="Close">&times;</button><button class="p" onclick="lbStep(-1)" aria-label="Previous">&#8249;</button><img id="lbimg" alt=""><button class="n" onclick="lbStep(1)" aria-label="Next">&#8250;</button><div class="c" id="lbc"></div></div>
 ${QRLIB}${l.lat && l.lon ? `<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>` : ''}
 <script>

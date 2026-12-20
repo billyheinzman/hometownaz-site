@@ -121,6 +121,28 @@
     ACTIVE_LISTINGS[bucket].push(entry);
   });
 
+  // --- 3. Homes.com pages for our listings (shown as "On Homes.com") -------
+  // Homes.com links need the home's own ID, so add each new listing's link here.
+  var HOMES_COM = {
+    '7095582': 'https://www.homes.com/property/14854-w-domingo-ln-sun-city-west-az/0frtlfyv9l8le/',
+    '7095502': 'https://www.homes.com/property/13607-w-pyracantha-dr-sun-city-west-az/c1hbn2qk1jgrq/',
+    '7095507': 'https://www.homes.com/property/15626-w-heritage-dr-sun-city-west-az-unit-45/m8zs0ngnktzz5/',
+    '7098038': 'https://www.homes.com/property/15421-w-sentinel-dr-sun-city-west-az/jpvbs14zrf4bj/',
+    '7088722': 'https://www.homes.com/property/13664-w-ravenswood-dr-sun-city-west-az/b9vjx47zy0ed5/',
+    '7115465': 'https://www.homes.com/property/13422-w-crown-ridge-dr-sun-city-west-az-unit-1f/0vxn372mfwdc1/',
+    '7098041': 'https://www.homes.com/property/12931-w-prospect-dr-sun-city-west-az/b882p28pk4nl6/',
+    '7086407': 'https://www.homes.com/property/1948-e-morrow-dr-phoenix-az/d9vt50tsqmte1/',
+    '7108711': 'https://www.homes.com/property/13504-w-robin-ln-sun-city-west-az/dwm3y2gheg54g/',
+    '7108716': 'https://www.homes.com/property/13514-w-oxbow-dr-sun-city-west-az/kfb39jeb9zkyc/'
+  };
+  ['active', 'pending', 'ucb', 'recentClosings', 'comingSoon'].forEach(function (b) {
+    (ACTIVE_LISTINGS[b] || []).forEach(function (l) {
+      if (!l || !l.isOurListing) return;
+      var u = HOMES_COM[l.mls];
+      if (u) l.homesUrl = u;
+    });
+  });
+
   GALLERIES.forEach(function (mls) {
     var found = findByMls(mls);
     if (found) found.arr[found.idx].gallery = gal(mls);
