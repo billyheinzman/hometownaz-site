@@ -59,11 +59,11 @@
       _bucket: 'active',
       mls: '7086407',
       addr: '1948 E MORROW DR',
-      price: 574900,
+      price: 564900,          // reduced from $574,900 (Dec 2026)
       origPrice: 574900,
       type: 'SF', dwelling: 'Single Family Residence',
-      beds: 3, baths: 2, sqft: 1586, psf: 362.48, yr: 1988,
-      dom: 19, lotsqft: 8568,
+      beds: 3, baths: 2, sqft: 1586, psf: 356.18, yr: 1988,
+      dom: 80, listDate: '2026-10-01', lotsqft: 8568,
       model: '', marketing: 'Hillsdale',
       status: 'active',
       // MLS feed never carries this home, so its photos are set here by hand.
@@ -78,7 +78,7 @@
       remarks: 'Single-level Hillsdale home on a cul-de-sac lot. New in 2026: roof, HVAC, water heater and every kitchen appliance. Granite counters in the kitchen and both baths, tile in the main living areas, laminate in the bedrooms, fresh paint and new fixtures throughout. PebbleTec pool with new pump, filter and valve, resurfaced decking, and a fenced gated yard. Video doorbell and cameras convey.',
       garage: 2, carport: 0, pool: true, azRoom: false, golfLot: false, common: false,
       agency: 'HomeSmart (CRIL38)', agent: 'Lona King',
-      isOurListing: true, isPriceReduced: false, isNewListing: false,
+      isOurListing: true, isPriceReduced: true, isNewListing: false,
       url: 'https://www.homes.com/property/1948-e-morrow-dr-phoenix-az/d9vt50tsqmte1/?dk=p6myz7k4dt3pd'
     },
     {
@@ -120,6 +120,18 @@
     delete entry._bucket;
     ACTIVE_LISTINGS[bucket].push(entry);
   });
+
+  // --- 2b. Our listings in other communities (The Grand, Sun City ...) -------
+  // tools/build-listings.py copies them into ACTIVE_LISTINGS.oursElsewhere.
+  var OE = ACTIVE_LISTINGS.oursElsewhere || {};
+  ['active', 'pending', 'ucb', 'recentClosings'].forEach(function (b) {
+    (OE[b] || []).forEach(function (r) {
+      if (!r || !r.mls || findByMls(r.mls)) return;
+      ACTIVE_LISTINGS[b] = ACTIVE_LISTINGS[b] || [];
+      ACTIVE_LISTINGS[b].push(r);
+    });
+  });
+  if (ACTIVE_LISTINGS.recentClosings) ACTIVE_LISTINGS.recentClosings.sort(function (a, b) { return String(b.closeDate || '').localeCompare(String(a.closeDate || '')); });
 
   // --- 3. Homes.com pages for our listings (shown as "On Homes.com") -------
   // Homes.com links need the home's own ID, so add each new listing's link here.

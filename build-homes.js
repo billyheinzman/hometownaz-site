@@ -289,7 +289,7 @@ const HEAD = (title, desc, img, url) => `<!DOCTYPE html><html lang="en"><head><m
 const QRLIB = `<script src="https://unpkg.com/qrcode-generator@1.4.4/qrcode.js"></script>`;
 const FOOT = (updated) => `<footer><div class="in">
 <b>Lona King &amp; Billy Heinzman</b> | REALTORS&reg; | HomeSmart | 13576 W Camino Del Sol, Suite 22, Sun City West, AZ 85375<br>
-Lona King (623) 203-6271 | Billy Heinzman (480) 297-3830 | <a href="/our-listings.html">All our listings</a> | <a href="/">hometownaz.com</a><br>
+Lona King (623) 203-6271 | Billy Heinzman (480) 297-3830 | <a href="/our-listings.html">All our listings</a> | <a href="/sell.html">What's my home worth?</a> | <a href="/">hometownaz.com</a><br>
 ${LICENSES}<br>
 Listing information is sourced from the Arizona Regional Multiple Listing Service (ARMLS)${updated ? ', last updated ' + esc(updated) : ''}. Information deemed reliable but not guaranteed. Buyers should verify all details, including HOA and recreation fees, taxes and age-restriction rules. Prices and availability subject to change.<br>
 Equal Housing Opportunity. &copy; ${new Date().getFullYear()} Lona King &amp; Billy Heinzman, HomeSmart.
@@ -388,7 +388,7 @@ ${ldTag}
 <div class="stats"><div class="in">${stats.map(s => `<div class="stat"><b>${esc(s[0])}</b><span>${s[1]}</span></div>`).join('')}</div></div>
 
 <main class="wrap">
-${sold ? `<div class="sold-note"><b>This home has sold.</b> Thank you for your interest. <a href="/our-listings.html">See the homes we have for sale now</a>, or call us and we will tell you when a similar one comes up.</div>` : ''}
+${sold ? `<div class="sold-note"><b>This home has sold.</b> Thank you for your interest. <a href="/our-listings.html">See the homes we have for sale now</a>, call us and we will tell you when a similar one comes up, or <a href="/sell.html?c=${({'Sun City West':'scw','The Grand':'sg','Sun City':'sc','Corte Bella':'cb'})[comm]||'scw'}">see what a home like yours is worth</a>.</div>` : ''}
 <section><div class="two">
  <div class="story"><div class="eyebrow">About this home</div><h2>${esc(model ? 'The ' + model + ' on ' + addr.replace(/^\d+\s+[NSEW]?\s*/, '') : addr)}</h2>
   ${story.split(/(?<=[.!])\s+(?=[A-Z])/).reduce((a, s) => { const last = a[a.length - 1]; if (last && last.length < 260) a[a.length - 1] = last + ' ' + s; else a.push(s); return a; }, []).map(p => `<p>${esc(p)}</p>`).join('')}

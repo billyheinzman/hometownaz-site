@@ -69,6 +69,11 @@
       "source": "/homes/index.html",
       "destination": "/our-listings.html",
       "permanent": true
+    },
+    {
+      "source": "/sell",
+      "destination": "/sell.html",
+      "permanent": true
     }
   ]
 }
