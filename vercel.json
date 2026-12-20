@@ -8,5 +8,67 @@
       "source": "/homes/:slug",
       "destination": "/homes/:slug.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/buyer-budget.html",
+      "destination": "/sun-city-grand/buyer-budget.html",
+      "permanent": true
+    },
+    {
+      "source": "/community-fees.html",
+      "destination": "/sun-city-grand/community-fees.html",
+      "permanent": true
+    },
+    {
+      "source": "/floor-plans.html",
+      "destination": "/sun-city-grand/floor-plans.html",
+      "permanent": true
+    },
+    {
+      "source": "/market-intel.html",
+      "destination": "/sun-city-grand/market-intel.html",
+      "permanent": true
+    },
+    {
+      "source": "/monthly-closings.html",
+      "destination": "/sun-city-grand/monthly-closings.html",
+      "permanent": true
+    },
+    {
+      "source": "/rec-centers.html",
+      "destination": "/sun-city-festival/rec-centers.html",
+      "permanent": true
+    },
+    {
+      "source": "/corte-bella.html",
+      "destination": "/corte-bella/",
+      "permanent": true
+    },
+    {
+      "source": "/sun-city-west.html",
+      "destination": "/sun-city-west/",
+      "permanent": true
+    },
+    {
+      "source": "/scw-del-webb.html",
+      "destination": "/sun-city-west/scw-del-webb.html",
+      "permanent": true
+    },
+    {
+      "source": "/homes",
+      "destination": "/our-listings.html",
+      "permanent": true
+    },
+    {
+      "source": "/homes/",
+      "destination": "/our-listings.html",
+      "permanent": true
+    },
+    {
+      "source": "/homes/index.html",
+      "destination": "/our-listings.html",
+      "permanent": true
+    }
   ]
 }

@@ -1,0 +1,6 @@
+# Build tools and notes: needed in GitHub, not on the public site
+tools/
+*.py
+*.sh
+*.md
+build-homes.js
