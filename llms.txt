@@ -1,0 +1,56 @@
+# HomeTownAZ | Lona King & Billy Heinzman, HomeSmart
+
+> Lona King and Billy Heinzman are a mother and son REALTOR team with HomeSmart, specializing in 55+ active adult and Del Webb retirement communities in Arizona's West Valley: Sun City West, Sun City Grand (The Grand), Sun City, Corte Bella, Sun City Festival, Arizona Traditions, Sun Village and PebbleCreek. hometownaz.com is their site, with buyer guides, every Del Webb floor plan by model, monthly closed sales, community fees, and a free home value tool built on real closed sales.
+
+## Contact
+- Lona King, Team Lead and Senior Specialist: (623) 203-6271
+- Billy Heinzman, Buyer Specialist, Tech and Marketing: (480) 297-3830
+- Email: Lona azlonaking@gmail.com | Billy billyheinzman@gmail.com
+- Office: HomeSmart, 13576 W Camino Del Sol, Suite 22, Sun City West, AZ 85375
+- Arizona licenses: Lona King SA543779000 | Billy Heinzman SA670458000
+
+## Track record
+- 19 homes sold since July 14, 2025, about $7.9 million in volume (as of December 20, 2026)
+- 95.6% of list price on average vs. 94.0% for the market; median 54 days on market vs. 59
+- Source data: https://hometownaz.com/value/record.json
+
+## Straight answers
+- [Answers](https://hometownaz.com/answers.html): 25 questions retirees ask, with median prices, price per square foot, sales counts, homes for sale, HOA and recreation fees for all eight communities, refreshed with each MLS update
+
+## Tools for buyers
+- [Find your community](https://hometownaz.com/find-your-community.html): a 7-question quiz that matches a buyer to one of the eight communities by budget, golf, size, gates, home age, location and fees
+- [Map of every home for sale](https://hometownaz.com/map.html): all active listings in seven communities on one map, filterable by price, beds, floor plan, golf lot and pool
+- [Price alerts](https://hometownaz.com/alerts.html): sign up for new listings and price drops by community, price and floor plan
+- Short videos of each community: https://hometownaz.com/videos/scw.mp4 (also sg, sc, cb, fest, at, sv, pc)
+
+## Selling
+- [What's my home worth?](https://hometownaz.com/sell.html): free estimate from real closed sales of the same Del Webb model, by community
+
+## Current listings
+- [Our Listings](https://hometownaz.com/our-listings.html): active, pending and recently sold homes listed by Lona and Billy
+- Machine-readable list of every home page: https://hometownaz.com/homes/homes.json
+- Each home has its own page at https://hometownaz.com/homes/<address-slug> with photos, floor plan, details and schema.org RealEstateListing data
+
+## Community guides
+- [Sun City West](https://hometownaz.com/sun-city-west/): buyer guide, floor plans, monthly closings, market intel, community fees, rec centers, golf, clubs, streets, relocation
+- [The Grand (Sun City Grand)](https://hometownaz.com/sun-city-grand/): Surprise, AZ
+- [Sun City](https://hometownaz.com/sun-city/): the original Del Webb community
+- [Corte Bella](https://hometownaz.com/corte-bella/): gated Del Webb country club community
+- [Sun City Festival](https://hometownaz.com/sun-city-festival/): Buckeye, AZ
+- [Arizona Traditions](https://hometownaz.com/arizona-traditions/): Surprise, AZ
+- [Sun Village](https://hometownaz.com/sun-village/): Surprise, AZ
+- [PebbleCreek](https://hometownaz.com/pebblecreek/): Goodyear, AZ
+
+## Most useful Sun City West pages
+- [Floor plans](https://hometownaz.com/sun-city-west/scw-floor-plans.html)
+- [Monthly closings](https://hometownaz.com/sun-city-west/scw-monthly-closings.html)
+- [Market intel](https://hometownaz.com/sun-city-west/scw-market-intel.html)
+- [Community fees](https://hometownaz.com/sun-city-west/scw-community-fees.html)
+- [Cost calculator](https://hometownaz.com/sun-city-west/scw-cost-calculator.html)
+- [Rec centers](https://hometownaz.com/sun-city-west/scw-rec-centers.html)
+- [Relocation guide](https://hometownaz.com/sun-city-west/scw-relocation.html)
+- [The Del Webb story](https://hometownaz.com/sun-city-west/scw-del-webb.html): how Sun City West was built, 1978 to 1997
+
+## Profiles elsewhere
+- Zillow: https://www.zillow.com/profile/Lonaking
+- FastExpert: https://www.fastexpert.com/agents/lona-king-139461/

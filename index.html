@@ -45,7 +45,10 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "LocalBusiness",
+  "@type": [
+    "LocalBusiness",
+    "RealEstateAgent"
+  ],
   "@id": "https://hometownaz.com/#business",
   "name": "Lona King & Billy Heinzman Real Estate Team",
   "alternateName": "Sun City West Experts",
@@ -54,11 +57,11 @@
   "telephone": "+1-623-203-6271",
   "email": "azlonaking@gmail.com",
   "priceRange": "$$",
-  "image": "https://hometownaz.com/og-image.jpg",
+  "image": "https://hometownaz.com/images/share/home.jpg",
   "logo": "https://hometownaz.com/logo.png",
   "address": {
     "@type": "PostalAddress",
-    "streetAddress": "Sun City West",
+    "streetAddress": "13576 W Camino Del Sol, Suite 22",
     "addressLocality": "Sun City West",
     "addressRegion": "AZ",
     "postalCode": "85375",
@@ -70,18 +73,79 @@
     "longitude": -112.3502
   },
   "areaServed": [
-    {"@type": "City", "name": "Sun City West", "containedIn": {"@type": "State", "name": "Arizona"}},
-    {"@type": "City", "name": "Sun City", "containedIn": {"@type": "State", "name": "Arizona"}},
-    {"@type": "City", "name": "Surprise", "containedIn": {"@type": "State", "name": "Arizona"}},
-    {"@type": "City", "name": "Peoria", "containedIn": {"@type": "State", "name": "Arizona"}},
-    {"@type": "City", "name": "Litchfield Park", "containedIn": {"@type": "State", "name": "Arizona"}}
+    {
+      "@type": "City",
+      "name": "Sun City West",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Sun City",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Surprise",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Peoria",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Buckeye",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Goodyear",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    },
+    {
+      "@type": "City",
+      "name": "Litchfield Park",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Arizona"
+      }
+    }
   ],
-  "openingHoursSpecification": [{
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-    "opens": "08:00",
-    "closes": "20:00"
-  }],
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "opens": "08:00",
+      "closes": "20:00"
+    }
+  ],
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
@@ -91,7 +155,21 @@
   },
   "sameAs": [
     "https://www.zillow.com/profile/Lonaking",
-    "https://www.homesmart.com"
+    "https://www.fastexpert.com/agents/lona-king-139461/"
+  ],
+  "knowsAbout": [
+    "55+ active adult communities",
+    "Del Webb communities",
+    "Sun City West",
+    "Sun City Grand",
+    "Sun City",
+    "Corte Bella",
+    "Sun City Festival",
+    "Arizona Traditions",
+    "Sun Village",
+    "PebbleCreek",
+    "Del Webb floor plans",
+    "retirement relocation to Arizona"
   ]
 }
 </script>
@@ -138,12 +216,25 @@
   "url": "https://hometownaz.com",
   "address": {
     "@type": "PostalAddress",
+    "streetAddress": "13576 W Camino Del Sol, Suite 22",
     "addressLocality": "Sun City West",
     "addressRegion": "AZ",
     "postalCode": "85375",
     "addressCountry": "US"
   },
-  "areaServed": ["Sun City West, AZ", "Sun City, AZ", "Sun City Grand, AZ", "Corte Bella, AZ", "Surprise, AZ"],
+  "areaServed": [
+    "Sun City West, AZ",
+    "Sun City Grand, AZ",
+    "Sun City, AZ",
+    "Corte Bella, AZ",
+    "Sun City Festival, AZ",
+    "Arizona Traditions, AZ",
+    "Sun Village, AZ",
+    "PebbleCreek, AZ",
+    "Surprise, AZ",
+    "Buckeye, AZ",
+    "Goodyear, AZ"
+  ],
   "aggregateRating": {
     "@type": "AggregateRating",
     "ratingValue": "5.0",
@@ -151,14 +242,24 @@
     "bestRating": "5"
   },
   "employee": [
-    {"@id": "https://hometownaz.com/#lona-king"},
-    {"@id": "https://hometownaz.com/#billy-heinzman"}
+    {
+      "@id": "https://hometownaz.com/#lona-king"
+    },
+    {
+      "@id": "https://hometownaz.com/#billy-heinzman"
+    }
   ],
   "memberOf": {
     "@type": "Organization",
     "name": "HomeSmart",
     "url": "https://www.homesmart.com"
-  }
+  },
+  "telephone": "+1-623-203-6271",
+  "sameAs": [
+    "https://www.zillow.com/profile/Lonaking",
+    "https://www.fastexpert.com/agents/lona-king-139461/"
+  ],
+  "image": "https://hometownaz.com/images/share/home.jpg"
 }
 </script>
 
@@ -186,8 +287,27 @@
     "HOA and CC&R regulations"
   ],
   "sameAs": [
-    "https://www.zillow.com/profile/Lonaking"
-  ]
+    "https://www.zillow.com/profile/Lonaking",
+    "https://www.fastexpert.com/agents/lona-king-139461/"
+  ],
+  "image": "https://hometownaz.com/lona-headshot.png",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "license",
+    "name": "Arizona Real Estate Salesperson License SA543779000",
+    "recognizedBy": {
+      "@type": "GovernmentOrganization",
+      "name": "Arizona Department of Real Estate"
+    }
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "13576 W Camino Del Sol, Suite 22",
+    "addressLocality": "Sun City West",
+    "addressRegion": "AZ",
+    "postalCode": "85375",
+    "addressCountry": "US"
+  }
 }
 </script>
 
@@ -213,7 +333,25 @@
     "Virtual property tours",
     "Buyer representation",
     "Real estate digital marketing"
-  ]
+  ],
+  "image": "https://hometownaz.com/billy-headshot.png",
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "license",
+    "name": "Arizona Real Estate Salesperson License SA670458000",
+    "recognizedBy": {
+      "@type": "GovernmentOrganization",
+      "name": "Arizona Department of Real Estate"
+    }
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "13576 W Camino Del Sol, Suite 22",
+    "addressLocality": "Sun City West",
+    "addressRegion": "AZ",
+    "postalCode": "85375",
+    "addressCountry": "US"
+  }
 }
 </script>
 
@@ -1020,6 +1158,27 @@
     .site-header .askmike { position: static; }
     .site-header .askmike-panel { top: 100%; margin-top: 8px; }
   }
+
+  /* Meet the Team card + photo open the contact section */
+  a.hero-team-photo { text-decoration: none; cursor: pointer; }
+  .meet-team-card { cursor: pointer; transition: background .18s ease; }
+  .meet-team-card:hover, .meet-team-card:focus-visible { background: #f3ede2; outline: none; }
+  .meet-team-card .mt-go { display: inline-block; color: var(--orange); transition: transform .18s ease; }
+  .meet-team-card:hover .mt-go { transform: translateX(4px); }
+  .faq-more { display: block; margin-top: 18px; text-align: center; font-weight: 700; color: var(--orange-deep, #a14d1f); background: #fff; border: 1.5px solid var(--orange, #c8622a); border-radius: 100px; padding: 13px 18px; text-decoration: none; }
+  .faq-more:hover { background: var(--orange, #c8622a); color: #fff; text-decoration: none; }
+  .tools-band { background: linear-gradient(160deg,#2d3d2e 0%,#3b4f3c 70%,#4a5f45 100%); color:#fff; }
+  .tools-band .in { max-width:1180px; margin:0 auto; padding:40px 24px 44px; }
+  .tools-band .eye { color:#e8a040; font-size:11.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; }
+  .tools-band h2 { font-family:'Merriweather',Georgia,serif; font-size:28px; margin:6px 0 20px; color:#fff; }
+  .tools-band .tg { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .tools-band .tc { background:#fff; color:#2a2a2a; border-radius:14px; padding:20px; text-decoration:none; display:flex; flex-direction:column; gap:4px; border:2px solid transparent; transition:transform .15s, border-color .15s; box-shadow:0 8px 22px rgba(0,0,0,.18); }
+  .tools-band .tc:hover { transform:translateY(-3px); border-color:#ffd23f; text-decoration:none; }
+  .tools-band .tc .ic { font-size:30px; }
+  .tools-band .tc b { font-family:'Merriweather',Georgia,serif; color:#2d3d2e; font-size:17px; }
+  .tools-band .tc span:last-child { font-size:14px; color:#6b6256; line-height:1.45; }
+  @media (max-width:900px) { .tools-band .tg { grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px) { .tools-band .tg { grid-template-columns:1fr; } .tools-band h2 { font-size:23px; } }
   /* keep the header on one line: drop the in-page links first, then the big button */
   @media (max-width: 1660px) { .header-nav a[href="#del-webb"], .header-nav a[href="#faq"], .header-nav a[href="#testimonials"] { display: none; } }
   @media (max-width: 1400px) { .header-nav a[href="#communities"], .header-nav a[href="#about"] { display: none; } }
@@ -2876,6 +3035,10 @@
     .promo-banner-cta { font-size: 10.5px; padding: 4px 11px; }
   }
 </style>
+<meta property="og:image" content="https://hometownaz.com/images/share/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:image" content="https://hometownaz.com/images/share/home.jpg">
 </head>
 <body>
 
@@ -3003,7 +3166,7 @@ function showHuntHint(ev){
       <a href="#del-webb">Del Webb</a>
       <a href="#faq">FAQ</a>
       <a href="#testimonials">Reviews</a>
-      <a href="#contact" class="header-cta">Talk to Lona &amp; Billy</a>
+      <a href="sun-city-west/scw-del-webb.html?v=20261220" class="header-cta">Who is Del Webb?</a>
     </nav>
     <div class="askmike" id="askmike">
       <button type="button" class="askmike-btn" aria-expanded="false" aria-controls="askmike-panel" title="Need help with your AI? Call Mike.">ASK MIKE!<span class="car" aria-hidden="true">&#9662;</span></button>
@@ -3172,12 +3335,12 @@ function showHuntHint(ev){
 
       <!-- RIGHT: Team photo + Meet the Team card -->
       <div class="hero-side-col">
-        <div class="hero-team-photo">
+        <a href="#contact" class="hero-team-photo" aria-label="Meet the team: contact Lona and Billy">
           <img src="images/lona-billy-team.png" alt="Lona King and Billy Heinzman, mother-son REALTOR® team in Sun City West, Arizona" loading="eager">
-        </div>
-        <div class="meet-team-card">
+        </a>
+        <div class="meet-team-card" data-href="#contact" role="link" tabindex="0" aria-label="Meet the team: contact Lona and Billy">
           <div class="meet-team-icon">🎗</div>
-          <div class="meet-team-eyebrow">Meet the Team</div>
+          <div class="meet-team-eyebrow">Meet the Team <span class="mt-go" aria-hidden="true">&rarr;</span></div>
           <div class="meet-team-row">
             <div class="meet-team-name">Lona King</div>
             <div class="meet-team-role">Team Lead · Senior Specialist</div>
@@ -3231,6 +3394,16 @@ function showHuntHint(ev){
     <a class="go" href="sell.html">Look up my home value &rarr;</a>
   </div>
 </section>
+<section class="tools-band" aria-labelledby="tools-h"><div class="in">
+ <div class="eye">Tools no other agent has</div>
+ <h2 id="tools-h">Find your place in the sun</h2>
+ <div class="tg">
+  <a class="tc" href="find-your-community.html"><span class="ic" aria-hidden="true">🧭</span><b>Find your community</b><span>7 quick questions, your best match out of 8</span></a>
+  <a class="tc" href="map.html"><span class="ic" aria-hidden="true">🗺️</span><b>Every home on one map</b><span>All homes for sale, filter by plan, golf and pool</span></a>
+  <a class="tc" href="alerts.html"><span class="ic" aria-hidden="true">🔔</span><b>Price alerts</b><span>Hear first when the right home lists</span></a>
+  <a class="tc" href="answers.html"><span class="ic" aria-hidden="true">💬</span><b>Straight answers</b><span>Prices and fees for all 8 communities</span></a>
+ </div>
+</div></section>
 
 <style>
   /* Compact one-line featured strip. Sits between the hero and the
@@ -3673,6 +3846,7 @@ function showHuntHint(ev){
         </div>
       </details>
 
+      <a class="faq-more" href="answers.html">See 25 more answers with real prices and fees for all 8 communities &rarr;</a>
     </div>
   </div>
 </section>
@@ -4011,6 +4185,13 @@ function showHuntHint(ev){
   if(v) v.addEventListener('click',function(){ if(v.querySelector('iframe')) return;
     v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="AgentEdgeAI video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
     if(window.va) window.va('event',{name:'ask_mike_video'}); });
+})();
+</script>
+<script>
+(function(){ var c=document.querySelector('.meet-team-card[data-href]'); if(!c) return;
+  function go(){ var t=document.querySelector(c.getAttribute('data-href')); if(t){ t.scrollIntoView({behavior:'smooth'}); history.replaceState(null,'',c.getAttribute('data-href')); } }
+  c.addEventListener('click',function(e){ if(e.target.closest('a')) return; go(); });
+  c.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } });
 })();
 </script>
 </body>
