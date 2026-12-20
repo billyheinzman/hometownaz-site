@@ -952,8 +952,48 @@
   .askmike-panel a.am { display: block; text-align: center; padding: 10px; border-radius: 7px; font-weight: 700; font-size: 14px; text-decoration: none; margin-top: 7px; border: 1.5px solid #1f2c1f; color: #1f2c1f; }
   .askmike-panel a.am.call { background: var(--orange); border-color: var(--orange); color: #fff; font-size: 15px; }
   .askmike-panel a.am:hover { opacity: .9; text-decoration: none; }
+  .askmike-panel { width: 400px; max-height: min(78vh, 760px); overflow-y: auto; overscroll-behavior: contain; }
+  .askmike-panel .loc { font-size: 12px; color: #8a8072; margin-top: 2px; }
+  .askmike-panel .am-h { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #1f2c1f; margin: 14px 0 4px; }
+  .am-video { position: relative; display: block; width: 100%; aspect-ratio: 16/9; margin: 12px 0 4px; padding: 0; border: 4px solid #fff; border-radius: 10px; overflow: hidden; cursor: pointer; background: #000; box-shadow: 0 4px 14px rgba(0,0,0,.18); }
+  .am-video img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .am-video .play { position: absolute; left: 50%; top: 50%; width: 58px; height: 40px; margin: -20px 0 0 -29px; background: #c4302b; border-radius: 10px; }
+  .am-video .play::after { content: ""; position: absolute; left: 23px; top: 11px; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  .am-video .len { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.75); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 6px; border-radius: 4px; }
+  .am-video iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .askmike-panel blockquote { margin: 6px 0; font-family: 'Merriweather', Georgia, serif; font-style: italic; font-size: 13.5px; line-height: 1.5; color: #2a2a2a; }
+  .am-feature, .am-review { background: #f7f2ea; border-left: 3px solid var(--gold); border-radius: 6px; padding: 10px 12px; margin: 12px 0; }
+  .am-feature .am-h { margin-top: 0; }
+  .am-feature a, .am-review a { font-size: 12.5px; font-weight: 700; color: var(--orange-deep); text-decoration: none; }
+  .am-review cite { display: block; font-style: normal; font-size: 12px; color: #6b6256; margin-bottom: 4px; }
+  .am-social { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; justify-content: center; }
+  .am-social a { font-size: 12px; font-weight: 700; color: #1f2c1f; border: 1px solid #ddd6c8; border-radius: 14px; padding: 4px 10px; text-decoration: none; }
+  .am-social a:hover { border-color: var(--gold); text-decoration: none; }
+  .am-motto { font-size: 12px; font-style: italic; color: #6b6256; text-align: center; margin-top: 12px; line-height: 1.5; }
   .askmike-panel .fine { font-size: 11px; color: #8a8072; margin-top: 10px; text-align: center; }
   .askmike-panel { left: 0; right: auto; }
+  .askmike-tip { left: auto; right: 0; transform: none; } .askmike-tip::before { left: auto; right: 24px; margin-left: 0; }
+  .am-stars { font-size: 12.5px; color: #6b6256; margin-top: 6px; } .am-stars { color: #c9a24a; } .am-stars b { color: #1f2c1f; }
+  .am-tabs { display: flex; gap: 4px; margin: 12px 0 4px; border-bottom: 1px solid #e6dfd2; position: sticky; top: -18px; background: #fff; z-index: 2; padding-top: 4px; }
+  .am-tabs button { flex: 1; background: none; border: 0; border-bottom: 3px solid transparent; padding: 8px 2px; font: inherit; font-size: 12.5px; font-weight: 700; color: #6b6256; cursor: pointer; white-space: nowrap; }
+  .am-tabs button.on { color: #1f2c1f; border-bottom-color: var(--orange); }
+  .am-pane { display: none; } .am-pane.on { display: block; }
+  .am-vs { width: 100%; border-collapse: collapse; font-size: 12px; margin: 4px 0 6px; }
+  .am-vs th { text-align: left; font-size: 11px; color: var(--orange-deep); padding: 4px; border-bottom: 1px solid #e6dfd2; }
+  .am-vs td { padding: 5px 4px; border-bottom: 1px solid #f0ebe1; vertical-align: top; color: #444; line-height: 1.35; }
+  .am-vs td:first-child { font-weight: 700; color: #1f2c1f; width: 28%; }
+  .am-steps { margin: 4px 0 8px; padding-left: 20px; } .am-steps li { font-size: 13px; line-height: 1.5; color: #444; padding: 4px 0; }
+  .askmike-panel .am-steps li::before { display: none; }
+  .am-price { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; color: #444; padding: 8px 0; border-bottom: 1px solid #f0ebe1; }
+  .am-price .tag { flex: 0 0 58px; text-align: center; font-weight: 800; font-size: 12.5px; color: var(--orange-deep); border: 1.5px solid var(--orange); border-radius: 6px; padding: 4px 0; }
+  .am-price b { color: #1f2c1f; }
+  .askmike-panel .am-note { font-size: 12px; color: #6b6256; font-style: italic; }
+  .am-link { display: block; font-size: 13px; font-weight: 700; color: var(--orange-deep); text-decoration: none; margin: 6px 0; }
+  .am-link:hover { text-decoration: underline; }
+  .askmike-panel details { border-bottom: 1px solid #f0ebe1; padding: 8px 0; }
+  .askmike-panel summary { font-size: 13.5px; font-weight: 700; color: #1f2c1f; cursor: pointer; }
+  .askmike-panel details p { margin: 6px 0 2px; font-size: 13px; }
+  .am-review blockquote { margin: 0 0 4px; }
   /* keep the header on one line: drop the in-page links first, then the big button */
   @media (max-width: 1400px) { .header-nav a[href="#del-webb"], .header-nav a[href="#faq"], .header-nav a[href="#testimonials"] { display: none; } }
   @media (max-width: 1180px) { .header-nav a[href="#communities"], .header-nav a[href="#about"] { display: none; } }
@@ -965,7 +1005,7 @@
     .askmike { order: 3; flex: 1 1 100%; margin: 0; }
     .askmike-btn { width: 100%; padding: 8px 10px; font-size: 12px; }
     .askmike-tip { display: none; }
-    .askmike-panel { left: 0; right: 0; width: auto; }
+    .askmike-panel { left: 0; right: 0; width: auto; max-height: 72vh; }
   }
   .header-nav a.header-nav-value { color:#fff !important; font-weight:700; border:1px solid var(--orange); padding:6px 13px; }
   .header-nav a.header-nav-value:hover { background: var(--orange); }
@@ -2932,17 +2972,93 @@ function showHuntHint(ev){
     <div class="askmike" id="askmike">
       <button type="button" class="askmike-btn" aria-expanded="false" aria-controls="askmike-panel" title="Need help with your AI? Call Mike.">ASK MIKE!<span class="car" aria-hidden="true">&#9662;</span></button>
       <span class="askmike-tip" role="tooltip">Need help with your AI? Call Mike.</span>
-      <div class="askmike-panel" id="askmike-panel">
+      <div class="askmike-panel" id="askmike-panel" role="region" aria-label="About Mike Stensrud, AgentEdgeAI">
         <div class="who">Mike Stensrud</div>
-        <div class="co">AgentEdgeAI | Peoria, Arizona</div>
-        <p>Real estate AI visibility consulting. Mike helps agents get found and recommended by AI search, drawing on 17 years in real estate title and escrow.</p>
-        <ul><li>Free 30-minute discovery call</li><li>AI visibility audit</li><li>Visibility websites</li></ul>
+        <div class="co">Real Estate Visibility Consultant | AgentEdgeAI</div>
+        <div class="loc">Based in Peoria, Arizona</div>
+        <button type="button" class="am-video" data-yt="k8vPZ6f0qiU" aria-label="Play the AgentEdgeAI video">
+          <img src="https://i.ytimg.com/vi/k8vPZ6f0qiU/hqdefault.jpg" alt="AgentEdgeAI video" loading="lazy">
+          <span class="play" aria-hidden="true"></span><span class="len">0:41</span>
+        </button>
+        <div class="am-stars">&#9733;&#9733;&#9733;&#9733;&#9733; <b>5.0</b> | 15 Google reviews</div>
+        <div class="am-tabs" role="tablist">
+          <button type="button" role="tab" class="on" data-t="about">About</button>
+          <button type="button" role="tab" data-t="how">How it works</button>
+          <button type="button" role="tab" data-t="reviews">Reviews</button>
+          <button type="button" role="tab" data-t="faq">FAQ</button>
+        </div>
+
+        <div class="am-pane on" data-p="about">
+          <p>For 17 years Mike has been the strategist behind the marketing of real estate agents, teams and brokerages. He founded AgentEdgeAI after an established agent he worked with didn't show up when someone asked ChatGPT for agents in her market. Closing that gap between a real-life reputation and AI visibility is all he does, and only for real estate.</p>
+          <div class="am-h">His mission</div>
+          <p>Help real estate professionals be seen, cited and recommended in the age of AI, by making their expertise, reputation and proven results visible to buyers and sellers.</p>
+          <div class="am-feature">
+            <div class="am-h">As featured in HousingWire | Oct 7, 2026</div>
+            <blockquote>"It's not about convincing AI that you're credible. It's more about giving AI enough evidence to recognize and trust the credibility you already have."</blockquote>
+            <a href="https://www.housingwire.com/articles/your-next-client-may-ask-chatgpt-for-an-agent-will-your-name-come-up/" target="_blank" rel="noopener">Read the HousingWire article &rarr;</a>
+          </div>
+          <div class="am-h">SEO vs. AI visibility</div>
+          <table class="am-vs">
+            <tr><th></th><th>Old SEO</th><th>AI visibility</th></tr>
+            <tr><td>The question</td><td>Which sites match these keywords?</td><td>Which agent should I recommend?</td></tr>
+            <tr><td>The result</td><td>Ten blue links</td><td>One answer, often naming one agent</td></tr>
+            <tr><td>Trust comes from</td><td>Your own site ranking</td><td>Other sites talking about you</td></tr>
+            <tr><td>How fast it changes</td><td>A few times a year</td><td>Every 60 to 90 days</td></tr>
+          </table>
+        </div>
+
+        <div class="am-pane" data-p="how">
+          <div class="am-h">His method: See | Diagnose | Act</div>
+          <ol class="am-steps">
+            <li><b>See.</b> A side-by-side look at how ChatGPT, Gemini and Perplexity read you today, and where the gaps are.</li>
+            <li><b>Diagnose.</b> A deep audit across six signals (credibility, authority, trust, market presence, track record, a consistent story) plus who AI recommends ahead of you, and why.</li>
+            <li><b>Act.</b> A clear roadmap for your market, and Mike does the heavy lifting with you.</li>
+          </ol>
+          <div class="am-h">The process</div>
+          <div class="am-price"><span class="tag">Free</span><div><b>Discovery call</b> | 30 minutes, no obligation. Your goals, how you use AI, your market, and an honest read on whether the audit makes sense.</div></div>
+          <div class="am-price"><span class="tag">$199</span><div><b>Visibility Audit</b> | 60-minute review, PDF blueprint and a 30-day follow-up. Fully credited toward any work together.</div></div>
+          <div class="am-price"><span class="tag">$1,500</span><div><b>Visibility Website</b> | Optional. A site built for how AI reads and recommends agents. $40/mo hosting required, $99/mo growth plan available.</div></div>
+          <p class="am-note">Typical timing he has seen: early signals in 30 to 60 days, broader lift in 90 to 180 days. No one can guarantee AI placement.</p>
+          <a class="am-link" href="https://agentedgeai.org/visibility-checklist" target="_blank" rel="noopener">Free AI Visibility Checklist &rarr;</a>
+          <a class="am-link" href="https://agentedgeai.org/visibility-audit" target="_blank" rel="noopener">Order the $199 audit &rarr;</a>
+        </div>
+
+        <div class="am-pane" data-p="reviews">
+          <div class="am-review"><blockquote>"A potential buyer relocating from North Carolina asked ChatGPT who was the best agent in the area. My name came up! We are now working together."</blockquote><cite>Jody Hartwell, Realtor, Minnesota</cite></div>
+          <div class="am-review"><blockquote>"A divorcing client searched ChatGPT for a divorce Realtor, and I came up as one of three agents recommended. It turned into a new listing."</blockquote><cite>Samone Bollerud-Beitler, CDRE, W and Partners</cite></div>
+          <div class="am-review"><blockquote>"In less than 90 days after having the site up, I received a call and client appointment directly from a ChatGPT inquiry."</blockquote><cite>William Fleck, Realtor</cite></div>
+          <div class="am-review"><blockquote>"A tremendous asset to my real estate business. He's a stand-up guy with integrity, easy to work with, and someone you can genuinely trust."</blockquote><cite>Billy Heinzman, Realtor, HomeSmart</cite></div>
+          <div class="am-review"><blockquote>"Mike has a unique ability to explain how AI actually finds and recommends agents, without the hype."</blockquote><cite>David Wiedholz, Realtor, HomeSmart</cite></div>
+          <div class="am-review"><blockquote>"The results of our meetings are already showing up in my business with calls from appropriate clients."</blockquote><cite>Jeanette Hochstatter, Realtor, HomeSmart</cite></div>
+          <div class="am-review"><blockquote>"I went on to have Mike set up my AI friendly website and received a lead within our first month. Incredible!"</blockquote><cite>James Brebner, Realty ONE Group</cite></div>
+          <a class="am-link" href="https://agentedgeai.org/testimonials" target="_blank" rel="noopener">Read all 15 reviews &rarr;</a>
+        </div>
+
+        <div class="am-pane" data-p="faq">
+          <details><summary>What is AI visibility?</summary><p>Whether ChatGPT, Gemini, Perplexity, Copilot and Google's AI Overviews name you when a buyer or seller asks them to recommend an agent.</p></details>
+          <details><summary>Why doesn't ChatGPT recommend me?</summary><p>It doesn't pick the busiest agent. It picks agents it can verify, so your name, market, credentials and brokerage need to match across many trusted sources.</p></details>
+          <details><summary>What is NAP consistency?</summary><p>Your Name, Address and Phone being identical everywhere you appear online. It's the most basic signal, and most agents have at least three different versions out there.</p></details>
+          <details><summary>Do Google reviews matter for AI?</summary><p>Yes. AI weighs the pattern (recent, steady, specific reviews) more than the raw star count.</p></details>
+          <details><summary>Does my brokerage website help?</summary><p>Usually not much. Many brokerage platforms are built for lead capture, and some block AI crawlers from reading agent pages.</p></details>
+          <details><summary>Should I pay a "get listed in ChatGPT" service?</summary><p>If they guarantee placement, walk away. No one controls which agents AI recommends.</p></details>
+          <details><summary>How long does it take?</summary><p>In Mike's client work, early signals in 30 to 60 days, broader lift in 90 to 180 days, and 6 to 12 months to compete for the top spots in a metro market.</p></details>
+          <a class="am-link" href="https://agentedgeai.org/answers" target="_blank" rel="noopener">See all 29 answers &rarr;</a>
+        </div>
+
+        <div class="am-h">Talk to Mike</div>
         <a class="am call" href="tel:+19522400399">Call Mike (952) 240-0399</a>
         <a class="am" href="https://agentedgeai.org/strategy-session" target="_blank" rel="noopener">Book a free 30-minute call</a>
         <a class="am" href="mailto:Mike@agentedgeai.org">Email Mike@agentedgeai.org</a>
-        <a class="am" href="https://agentedgeai.org" target="_blank" rel="noopener">Visit agentedgeai.org</a>
+        <div class="am-social">
+          <a href="https://agentedgeai.org" target="_blank" rel="noopener">Website</a>
+          <a href="https://www.youtube.com/@agentedgeai-ms" target="_blank" rel="noopener">YouTube</a>
+          <a href="https://www.linkedin.com/in/mike-stensrud-2b03543b1/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.facebook.com/profile.php?id=61585556140263" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <div class="am-motto">Integrity is our foundation. Excellence is our standard. Curiosity drives us. Service defines us.</div>
         <div class="fine">Independent AI consultant, not affiliated with HomeSmart.</div>
       </div>
+    </div>
     </div>
     <nav class="header-nav">
       <a href="our-listings.html" class="header-nav-orange">Our Listings</a>
@@ -3853,9 +3969,23 @@ function showHuntHint(ev){
 (function(){
   var w=document.getElementById('askmike'); if(!w) return;
   var b=w.querySelector('.askmike-btn');
-  b.addEventListener('click',function(e){ e.stopPropagation(); var o=w.classList.toggle('open'); b.setAttribute('aria-expanded',o?'true':'false'); if(o&&window.va) window.va('event',{name:'ask_mike_open'}); });
+  b.addEventListener('click',function(e){ e.stopPropagation(); var o=w.classList.toggle('open'); b.setAttribute('aria-expanded',o?'true':'false'); if(o) amPlace(); if(o&&window.va) window.va('event',{name:'ask_mike_open'}); });
   document.addEventListener('click',function(e){ if(!w.contains(e.target)){ w.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ w.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
+  w.querySelector('.askmike-panel').addEventListener('click',function(e){ e.stopPropagation(); });
+  function amPlace(){ var pn=w.querySelector('.askmike-panel'); pn.style.left=''; if(window.innerWidth<=780) return;
+    var r=w.getBoundingClientRect(), pw=pn.offsetWidth, room=window.innerWidth-12-r.left-pw;
+    pn.style.left=(room<0? Math.max(room, 12-r.left) : 0)+'px'; }
+  window.addEventListener('resize',function(){ if(w.classList.contains('open')) amPlace(); });
+  w.querySelectorAll('.am-tabs button').forEach(function(t){ t.addEventListener('click',function(){
+    w.querySelectorAll('.am-tabs button').forEach(function(x){ x.classList.toggle('on',x===t); x.setAttribute('aria-selected',x===t?'true':'false'); });
+    w.querySelectorAll('.am-pane').forEach(function(p){ p.classList.toggle('on',p.getAttribute('data-p')===t.getAttribute('data-t')); });
+    var tabs=w.querySelector('.am-tabs'), pn=w.querySelector('.askmike-panel'); if(pn.scrollTop>tabs.offsetTop) pn.scrollTop=tabs.offsetTop-4;
+  }); });
+  var v=w.querySelector('.am-video');
+  if(v) v.addEventListener('click',function(){ if(v.querySelector('iframe')) return;
+    v.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+v.dataset.yt+'?autoplay=1&rel=0" title="AgentEdgeAI video" allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>';
+    if(window.va) window.va('event',{name:'ask_mike_video'}); });
 })();
 </script>
 </body>
