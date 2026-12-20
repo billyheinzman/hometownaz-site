@@ -994,15 +994,41 @@
   .askmike-panel summary { font-size: 13.5px; font-weight: 700; color: #1f2c1f; cursor: pointer; }
   .askmike-panel details p { margin: 6px 0 2px; font-size: 13px; }
   .am-review blockquote { margin: 0 0 4px; }
+
+  /* ===== Header cleanup: one row | brand left, menu + Ask Mike right ===== */
+  .header-inner { flex-wrap: nowrap; gap: 20px; max-width: 1640px; }
+  .header-nav a { padding-left: 11px; padding-right: 11px; }
+  .header-nav { margin-left: auto; flex-wrap: nowrap; }
+  .header-nav a { white-space: nowrap; }
+  .askmike { margin: 0 0 0 6px; flex: 0 0 auto; }
+  .header-cta { margin-left: 6px; }
+  .header-nav a.header-nav-orange { border-radius: 100px; padding: 9px 18px; animation: listingsGlow 2.4s ease-in-out infinite; }
+  @keyframes listingsGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(232,124,58,.0), 0 0 6px rgba(255,150,80,.35); }
+    50% { box-shadow: 0 0 0 5px rgba(232,124,58,.22), 0 0 20px 4px rgba(255,160,90,.75); }
+  }
+  .header-nav a.header-nav-value { border-radius: 100px; }
+  .askmike-btn { background: #ffd23f; color: #1f2c1f; border: 0; border-radius: 100px; padding: 10px 18px; font-size: 12.5px; box-shadow: 0 0 0 2px rgba(255,210,63,.25), 0 3px 12px rgba(255,210,63,.35); }
+  .askmike-btn:hover, .askmike.open .askmike-btn { background: #ffe066; color: #1f2c1f; box-shadow: 0 0 0 3px rgba(255,224,102,.35), 0 4px 16px rgba(255,210,63,.5); }
+  @media (prefers-reduced-motion: reduce) { .header-nav a.header-nav-orange { animation: none; box-shadow: 0 0 14px rgba(255,160,90,.6); } }
+  @media (max-width: 820px) {
+    .site-header .header-nav { display: flex !important; order: 3; flex: 1 1 0; margin: 0; }
+    .site-header .header-nav a:not(.header-nav-orange) { display: none !important; }
+    .site-header .header-nav a.header-nav-orange { flex: 1; text-align: center; padding: 10px 8px; font-size: 12.5px; }
+    .site-header .askmike { order: 4; flex: 1 1 0 !important; }
+    .site-header .header-inner { position: relative; }
+    .site-header .askmike { position: static; }
+    .site-header .askmike-panel { top: 100%; margin-top: 8px; }
+  }
   /* keep the header on one line: drop the in-page links first, then the big button */
-  @media (max-width: 1400px) { .header-nav a[href="#del-webb"], .header-nav a[href="#faq"], .header-nav a[href="#testimonials"] { display: none; } }
-  @media (max-width: 1180px) { .header-nav a[href="#communities"], .header-nav a[href="#about"] { display: none; } }
-  @media (max-width: 960px)  { .header-nav a.header-cta { display: none; } }
-  @media (max-width: 880px)  { .header-nav a.header-nav-value { display: none; } }
+  @media (max-width: 1660px) { .header-nav a[href="#del-webb"], .header-nav a[href="#faq"], .header-nav a[href="#testimonials"] { display: none; } }
+  @media (max-width: 1400px) { .header-nav a[href="#communities"], .header-nav a[href="#about"] { display: none; } }
+  @media (max-width: 1180px) { .header-nav a.header-cta { display: none; } }
+  @media (max-width: 1000px) { .header-nav a.header-nav-value { display: none; } }
   @media (max-width: 380px)  { .site-header .brand-homesmart { height: 16px; padding: 5px 7px; } .site-header .brand-title { font-size: 12px; } .site-header .brand-sub { font-size: 8px; letter-spacing: .1em; } .site-header .brand-group { gap: 8px; } }
-  @media (max-width: 780px) {
+  @media (max-width: 820px) {
     .header-inner { flex-wrap: wrap; row-gap: 10px; }
-    .askmike { order: 3; flex: 1 1 100%; margin: 0; }
+    .askmike { order: 4; margin: 0; }
     .askmike-btn { width: 100%; padding: 8px 10px; font-size: 12px; }
     .askmike-tip { display: none; }
     .askmike-panel { left: 0; right: 0; width: auto; max-height: 72vh; }
@@ -2969,6 +2995,16 @@ function showHuntHint(ev){
         </span>
       </a>
     </div>
+    <nav class="header-nav">
+      <a href="our-listings.html" class="header-nav-orange">Our Listings</a>
+      <a href="sell.html" class="header-nav-value">Home Value</a>
+      <a href="#communities">Communities</a>
+      <a href="#about">About</a>
+      <a href="#del-webb">Del Webb</a>
+      <a href="#faq">FAQ</a>
+      <a href="#testimonials">Reviews</a>
+      <a href="#contact" class="header-cta">Talk to Lona &amp; Billy</a>
+    </nav>
     <div class="askmike" id="askmike">
       <button type="button" class="askmike-btn" aria-expanded="false" aria-controls="askmike-panel" title="Need help with your AI? Call Mike.">ASK MIKE!<span class="car" aria-hidden="true">&#9662;</span></button>
       <span class="askmike-tip" role="tooltip">Need help with your AI? Call Mike.</span>
@@ -3059,17 +3095,6 @@ function showHuntHint(ev){
         <div class="fine">Independent AI consultant, not affiliated with HomeSmart.</div>
       </div>
     </div>
-    </div>
-    <nav class="header-nav">
-      <a href="our-listings.html" class="header-nav-orange">Our Listings</a>
-      <a href="sell.html" class="header-nav-value">Home Value</a>
-      <a href="#communities">Communities</a>
-      <a href="#about">About</a>
-      <a href="#del-webb">Del Webb</a>
-      <a href="#faq">FAQ</a>
-      <a href="#testimonials">Reviews</a>
-      <a href="#contact" class="header-cta">Talk to Lona &amp; Billy</a>
-    </nav>
   </div>
 </header>
 
@@ -3973,7 +3998,7 @@ function showHuntHint(ev){
   document.addEventListener('click',function(e){ if(!w.contains(e.target)){ w.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ w.classList.remove('open'); b.setAttribute('aria-expanded','false'); } });
   w.querySelector('.askmike-panel').addEventListener('click',function(e){ e.stopPropagation(); });
-  function amPlace(){ var pn=w.querySelector('.askmike-panel'); pn.style.left=''; if(window.innerWidth<=780) return;
+  function amPlace(){ var pn=w.querySelector('.askmike-panel'); pn.style.left=''; if(window.innerWidth<=820) return;
     var r=w.getBoundingClientRect(), pw=pn.offsetWidth, room=window.innerWidth-12-r.left-pw;
     pn.style.left=(room<0? Math.max(room, 12-r.left) : 0)+'px'; }
   window.addEventListener('resize',function(){ if(w.classList.contains('open')) amPlace(); });
