@@ -51,11 +51,6 @@
       "permanent": true
     },
     {
-      "source": "/scw-del-webb.html",
-      "destination": "/sun-city-west/scw-del-webb.html",
-      "permanent": true
-    },
-    {
       "source": "/homes",
       "destination": "/our-listings.html",
       "permanent": true
