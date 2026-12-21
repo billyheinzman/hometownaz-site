@@ -225,7 +225,7 @@ function renderList(){
  }).join('');
  if(!F.length) html+='<div class="empty">No homes match. Try widening the price or zooming out.</div>';
  if(F.length>limit) html+='<button class="more" type="button" id="more">Show more ('+(F.length-limit)+' left)</button>';
- html+='<div class="disc">Listing data from the Arizona Regional Multiple Listing Service (ARMLS), updated '+esc(D.updated)+'. Homes not listed by Lona King &amp; Billy Heinzman are shown courtesy of the listing brokerage named on each home. Information deemed reliable but not guaranteed. Equal Housing Opportunity.</div>';
+ html+='<div class="disc">Listing data from the Arizona Regional Multiple Listing Service (ARMLS), updated '+esc(D.updated)+'. Homes not listed by Lona King &amp; Billy Heinzman are shown courtesy of the listing brokerage named on each home. Information deemed reliable but not guaranteed. Equal Housing Opportunity. <a href="/privacy.html">Privacy</a> | <a href="/terms.html">Terms</a></div>';
  $('list').innerHTML=html;
  var m=$('more');if(m)m.onclick=function(){limit+=40;renderList();};
 }
