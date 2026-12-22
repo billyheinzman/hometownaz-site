@@ -412,6 +412,13 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:image" content="https://hometownaz.com/images/share/home.jpg">
+<style>
+/* Surprise History link: two buttons side by side in the header, stacked in the Del Webb band */
+.header-nav .header-cta-surprise{margin-left:2px}
+.delwebb-ctas{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+.delwebb-ctas .delwebb-cta{justify-content:center;margin:0}
+@media(max-width:1500px){.header-nav a[href="#about"]{display:none}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -541,6 +548,7 @@ function showHuntHint(ev){
       <a href="#faq">FAQ</a>
       <a href="#testimonials">Reviews</a>
       <a href="sun-city-west/scw-del-webb.html?v=20261220" class="header-cta">Who is Del Webb?</a>
+      <a href="surprise-history/" class="header-cta header-cta-surprise">Surprise History</a>
     </nav>
     <div class="askmike" id="askmike">
       <button type="button" class="askmike-btn" aria-expanded="false" aria-controls="askmike-panel" title="Need help with your AI? Call Mike.">ASK MIKE!<span class="car" aria-hidden="true">&#9662;</span></button>
@@ -1172,7 +1180,10 @@ function showHuntHint(ev){
       <h2 class="delwebb-headline">From a Fresno carpenter to <em>America's blueprint for retirement</em>.</h2>
       <p class="delwebb-lead">All four of these communities exist because of one man. Del Webb made the cover of <em>Time Magazine</em> in 1962, three years after opening Sun City. The full 75-year story explains why each of these neighborhoods feels distinctly different.</p>
     </div>
-    <a href="sun-city-west/scw-del-webb.html?v=20261220" class="delwebb-cta">Read the story <span class="delwebb-cta-arrow">→</span></a>
+    <div class="delwebb-ctas">
+      <a href="sun-city-west/scw-del-webb.html?v=20261220" class="delwebb-cta">Read the story <span class="delwebb-cta-arrow">→</span></a>
+      <a href="surprise-history/" class="delwebb-cta">Surprise, AZ history <span class="delwebb-cta-arrow">→</span></a>
+    </div>
   </div>
 </section>
 
