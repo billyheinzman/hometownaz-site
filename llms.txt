@@ -66,16 +66,16 @@
 - [The Del Webb story](https://hometownaz.com/sun-city-west/scw-del-webb.html): how Sun City West was built, 1978 to 1997
 
 ## Surprise, Arizona history
-- [Surprise history](https://hometownaz.com/surprise-history/): from one square mile of farm lots in 1938 to 175,304 people in 2025
-- [Street names](https://hometownaz.com/surprise-history/street-names.html): who Bell, Dysart, Jomax, Beardsley and others were
-- [First businesses](https://hometownaz.com/surprise-history/first-businesses.html): oldest cafes, markets and restaurants
-- [History map](https://hometownaz.com/surprise-history/map.html): 17 places, including the World War II airfield at the city center
-- [Timeline](https://hometownaz.com/surprise-history/timeline.html): A.D. 500 to 2026
-- [People](https://hometownaz.com/surprise-history/people.html): the founders and families, plus a self-guided tour
-- [Neighborhoods](https://hometownaz.com/surprise-history/neighborhoods.html): when each community was built
-- [What is coming](https://hometownaz.com/surprise-history/whats-coming.html): stores, roads and public buildings with status
-- [Answers](https://hometownaz.com/surprise-history/answers.html): 30 short answers about Surprise, Arizona
-- [Follow the money](https://hometownaz.com/surprise-history/follow-the-money.html): land deals, developers and the Mob question
+- [Surprise history](https://hometownaz.com/surprise-history.html): from one square mile of farm lots in 1938 to 175,304 people in 2025
+- [Street names](https://hometownaz.com/surprise-street-names.html): who Bell, Dysart, Jomax, Beardsley and others were
+- [First businesses](https://hometownaz.com/surprise-first-businesses.html): oldest cafes, markets and restaurants
+- [History map](https://hometownaz.com/surprise-map.html): 17 places, including the World War II airfield at the city center
+- [Timeline](https://hometownaz.com/surprise-timeline.html): A.D. 500 to 2026
+- [People](https://hometownaz.com/surprise-people.html): the founders and families, plus a self-guided tour
+- [Neighborhoods](https://hometownaz.com/surprise-neighborhoods.html): when each community was built
+- [What is coming](https://hometownaz.com/surprise-whats-coming.html): stores, roads and public buildings with status
+- [Answers](https://hometownaz.com/surprise-answers.html): 30 short answers about Surprise, Arizona
+- [Follow the money](https://hometownaz.com/surprise-follow-the-money.html): land deals, developers and the Mob question
 
 ## Profiles elsewhere
 - Zillow: https://www.zillow.com/profile/Lonaking
